@@ -1,5 +1,6 @@
 ---
 import RosterEaseLayout from "../layouts/RosterEaseLayout.astro";
+import Contents from "../components/Contents.astro";
 
 const quickFacts = [
   {
@@ -14,10 +15,6 @@ const quickFacts = [
     label: "Support",
     value: "Use the contact page",
     href: "/contact/",
-  },
-  {
-    label: "Last updated",
-    value: "15 December 2026",
   },
 ];
 
@@ -192,67 +189,39 @@ const sections = [
   title="Privacy Policy"
   description="Read the RosterEase Privacy Policy for the website, TestFlight build, iPhone app, and iPad app."
 >
-  <section class="re-subpage-hero">
-    <div class="re-shell re-subpage-hero__grid re-subpage-hero__grid--policy">
-      <div class="re-subpage-hero__copy">
-        <p class="re-kicker">Privacy Policy</p>
-        <h1 class="re-page-title">A plain policy for the current version of RosterEase.</h1>
-        <p class="re-lede re-subpage-hero__lede">
+  <div class="re-shell re-reader">
+    <header class="re-page-intro">
+      <h1>Privacy Policy</h1>
+      <p class="re-note">Last updated <time datetime="2026-12-15">15 December 2026</time></p>
+      <details class="re-facts">
+        <summary>Quick facts</summary>
+        <p>
           This page covers the RosterEase website and mobile app, including optional import,
           calendar sync, visit route, notes, location review, widget, backup, performance report,
           and TestFlight feedback features.
         </p>
-      </div>
-
-      <aside class="re-fact-sheet">
-        <span class="re-fact-sheet__label">Quick facts</span>
-        <dl class="re-fact-sheet__list">
-          {
-            quickFacts.map((fact) => (
-              <div class="re-fact-sheet__row">
-                <dt>{fact.label}</dt>
-                <dd>
-                  {fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}
-                </dd>
-              </div>
-            ))
-          }
+        <dl>
+          {quickFacts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}</dd>
+            </div>
+          ))}
         </dl>
-      </aside>
+      </details>
+    </header>
+    <div class="re-reading-layout">
+      <Contents title="Contents">
+        {sections.map((section, index) => <a href={`#policy-${index + 1}`}>{section.title}</a>)}
+      </Contents>
+      <article class="re-prose">
+        {sections.map((section, index) => (
+          <section id={`policy-${index + 1}`} tabindex="-1">
+            <h2>{section.title}</h2>
+            {section.paragraphs.map((paragraph) => <p set:html={paragraph} />)}
+          </section>
+        ))}
+      </article>
     </div>
-  </section>
-
-  <section class="re-policy-section">
-    <div class="re-shell re-policy-grid">
-      <nav class="re-policy-nav" aria-label="Policy contents">
-        <span class="re-policy-nav__label">Contents</span>
-        <ol>
-          {
-            sections.map((section, index) => (
-              <li>
-                <a href={`#policy-${index + 1}`}>{section.title}</a>
-              </li>
-            ))
-          }
-        </ol>
-      </nav>
-
-      <div class="re-policy-stack">
-        {
-          sections.map((section, index) => (
-            <article class="re-policy-article" id={`policy-${index + 1}`}>
-              <span class="re-policy-article__number" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
-              <div class="re-policy-article__body">
-                <h2>{section.title}</h2>
-                {section.paragraphs.map((paragraph) => <p set:html={paragraph} />)}
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+  </div>
 </RosterEaseLayout>

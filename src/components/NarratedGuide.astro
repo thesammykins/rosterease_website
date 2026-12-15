@@ -35,19 +35,21 @@ const dialogID = `video-${guide.id}`;
     aria-controls={dialogID}
     data-guide-open
   >
-    <img src={poster.src} width="48" height="85" alt="" loading="lazy" />
-    <span class="re-guide-launch__label">
-      <span>{guide.title}</span>
-      <span class="re-guide-launch__duration">{Math.round(guide.seconds)} seconds</span>
-    </span>
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <svg width="25" height="25" viewBox="0 0 32 32" fill="none" aria-hidden="true">
       <circle cx="16" cy="16" r="15" stroke="currentColor" />
       <path d="m13 10 9 6-9 6Z" fill="currentColor" />
     </svg>
+    <span><span class="re-visually-hidden">Play </span>{guide.title} ({Math.round(guide.seconds)}s)</span>
   </button>
+  <noscript><a href={`${media}/guide.mp4`}>{guide.title} ({Math.round(guide.seconds)}s)</a></noscript>
+  <details class="re-support-guide__transcript">
+    <summary>Read transcript<span class="re-visually-hidden">: {guide.title}</span></summary>
+    <p>AI-generated narration</p>
+    {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </details>
   <dialog class="re-guide-dialog" id={dialogID} aria-labelledby={`watch-${guide.id}`}>
     <div class="re-guide-dialog__bar">
-      <span>Video guide</span>
+      <span>RosterEase 1.1.1</span>
       <button type="button" data-guide-close aria-label="Close video" autofocus>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="m6 6 12 12M18 6 6 18" />

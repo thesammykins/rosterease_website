@@ -1,0 +1,206 @@
+---
+import AppScreenshot from "./AppScreenshot.astro";
+import RegionalText from "./RegionalText.astro";
+import calendar from "../assets/rosterease/screenshots/1.2/iphone-calendar-month.png";
+import leave from "../assets/rosterease/screenshots/1.2/iphone-shift-today.png";
+import siri from "../assets/rosterease/screenshots/1.2/iphone-siri-week.png";
+import nextVisit from "../assets/rosterease/screenshots/1.2/iphone-field-next.png";
+import note from "../assets/rosterease/screenshots/1.2/iphone-field-note-fields.png";
+import progress from "../assets/rosterease/screenshots/1.2/iphone-field-today.png";
+import roster from "../assets/rosterease/screenshots/1.2/photo-roster-AU.webp";
+import rota from "../assets/rosterease/screenshots/1.2/photo-rota-GB.webp";
+import schedule from "../assets/rosterease/screenshots/1.2/photo-schedule-US.webp";
+import tick from "../assets/rosterease/screenshots/1.2/visit-tasks-AU-GB.webp";
+import check from "../assets/rosterease/screenshots/1.2/visit-tasks-US.webp";
+import hours from "../assets/rosterease/screenshots/1.2/hours.webp";
+
+const modes = [
+  {
+    id: "shifts",
+    title: "Shifts",
+    tasks: [
+      {
+        title: "Import a roster",
+        text: "Take a photo or paste the text. Check the dates and overnight shifts before you save. Calendar shows how the month fits together.",
+        link: "How Smart Import works",
+        href: "/help/smart-import/",
+        src: calendar,
+        alt: "October in Calendar, with day and night shifts, swaps and days off.",
+        detail: { label: "Photo and calendar", alt: "Four days on paper and the same shifts in Calendar.", au: roster, gb: rota, us: schedule },
+      },
+      {
+        title: "When to leave",
+        text: "For a 7 am start, Today shows you need to leave at 6:35. Move and resize the widgets to put your times and workplace details where you want them.",
+        link: "How travel time works",
+        href: "/help/travel-time/",
+        src: leave,
+        alt: "Today shows when to leave, a 7 am to 7:30 pm shift and the week ahead.",
+      },
+      {
+        title: "Hours with Siri",
+        text: "Try “Ask RosterEase for my hours”. Here, five shifts add up to 58 hours. One answer a day is free. With Plus, you can also ask Siri to mark your week done.",
+        link: "Set up Siri",
+        href: "/help/siri/#answers",
+        src: siri,
+        alt: "Siri shows five saved shifts and 58 hours over the next seven days.",
+        detail: { label: "Enlarge the answer", alt: "Five shifts total 58 hours, with Friday night followed by Saturday off.", au: hours },
+      },
+    ],
+  },
+  {
+    id: "visits",
+    title: "Visits",
+    tasks: [
+      {
+        title: "Your next stop",
+        text: "Daniel’s visit starts at 9:15. Today shows when to leave, where to go and how long you’ve allowed. Check in when you arrive.",
+        link: "Plan a day of visits",
+        href: "/help/visit-routes/",
+        src: nextVisit,
+        alt: "Daniel O. is next, from 9:15 to 10:15 am. Today shows directions and Check in.",
+      },
+      {
+        title: "Visit tasks",
+        text: "Tick off tasks as you go. Here, lunch is ready and the shopping still needs putting away. Save the checklist with your note for that client.",
+        link: "Notes and check-ins",
+        href: "/help/notes-and-check-ins/",
+        src: note,
+        alt: "A visit note with a checklist, space for a meal photo and a voice note.",
+        detail: { label: "Enlarge the checklist", alt: "Medication prompt and lunch prepared are complete. Shopping put away is still to do.", au: tick, us: check },
+      },
+      {
+        title: "Finish a visit",
+        text: "Two visits are done. You’re with Priya and Tom is next. Tap Finish visit, or ask Siri to mark it complete with Plus. Siri waits for you to confirm.",
+        link: "What Siri can record",
+        href: "/help/siri/#actions",
+        src: progress,
+        alt: "Today shows two of six visits complete. Priya’s visit finishes at 11:48 am.",
+      },
+    ],
+  },
+];
+---
+
+<section class="re-shell re-tour" id="screens" aria-label="App tour">
+  <div class="re-tour-controls">
+    <div role="group" aria-label="Work type" class="re-modes">
+      {modes.map(({ id, title }, index) => (
+        <button id={id} aria-pressed={index === 0} aria-controls={`${id}-tasks`}>{title}</button>
+      ))}
+    </div>
+    <label class="re-region">
+      <select data-region aria-label="Region">
+        <option value="AU">Australia</option>
+        <option value="GB">UK</option>
+        <option value="US">US</option>
+      </select>
+    </label>
+  </div>
+  {modes.map(({ id, title, tasks }, index) => (
+    <div id={`${id}-tasks`} data-gallery hidden={index !== 0}>
+      <div role="group" class="re-tour-steps" aria-label={`${title} tasks`}>
+        {tasks.map((task, i) => (
+          <button data-chapter-step={i} aria-pressed={i === 0} aria-controls={`${id}-${i}`}>
+            <span><RegionalText text={task.title} /></span>
+          </button>
+        ))}
+      </div>
+      <div class="re-tour-samples" aria-live="polite">
+        {tasks.map(({ src, alt, text, link, href, detail }, i) => (
+          <div
+            id={`${id}-${i}`}
+            class="re-tour-sample"
+            hidden={i !== 0}
+            data-closeup={detail?.au.src}
+            data-au={detail?.au.src}
+            data-gb={detail?.gb?.src}
+            data-us={detail?.us?.src}
+            data-label={detail?.label}
+            data-alt={detail?.alt}
+          >
+            <AppScreenshot src={src} alt={alt} sizes="(max-width: 620px) min(41vw, 186px), clamp(186px, 29vw, 290px)" />
+            <div class="re-tour-copy">
+              <p><RegionalText text={text} /></p>
+              <a class="re-text-link" href={href} data-astro-prefetch>{link}</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+  <noscript><a href="/app/">Explore Shifts and Visits</a></noscript>
+</section>
+
+<script>
+  import { onSwipe } from "../scripts/swipe";
+
+  const tour = document.querySelector<HTMLElement>(".re-tour")!;
+  const tabs = [...tour.querySelectorAll<HTMLButtonElement>(".re-modes button")];
+  const galleries = [...tour.querySelectorAll<HTMLElement>("[data-gallery]")];
+  const region = tour.querySelector("select")!;
+
+  // Hidden images stay unloaded until the first swipe. Prepare the small previews as the tour comes into view.
+  new IntersectionObserver(([entry], observer) => {
+    if (entry.intersectionRatio < observer.thresholds[0]) return;
+    for (const image of tour.querySelectorAll("img")) image.loading = "eager";
+    observer.disconnect();
+  }, { threshold: 0.25 }).observe(tour);
+
+  const modes = galleries.map((gallery, m) => {
+    const steps = [...gallery.querySelectorAll<HTMLButtonElement>("[data-chapter-step]")];
+    const samples = gallery.querySelectorAll<HTMLElement>(".re-tour-sample");
+    let active = 0;
+    function show(index: number) {
+      active = (index + steps.length) % steps.length;
+      steps.forEach((button, i) => {
+        button.setAttribute("aria-pressed", String(i === active));
+        samples[i].hidden = i !== active;
+      });
+    }
+    steps.forEach((button, i) => {
+      const image = samples[i].querySelector<HTMLAnchorElement>("[data-screenshot]")!;
+      button.addEventListener("click", () => show(i));
+      image.addEventListener("preview", () => show(i));
+      onSwipe(image, (direction) => show(i + direction));
+    });
+    gallery.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      show(active + (event.key === "ArrowLeft" ? -1 : 1));
+      const target = event.target instanceof HTMLAnchorElement
+        ? samples[active].querySelector<HTMLAnchorElement>("[data-screenshot]")!
+        : steps[active];
+      target.focus({ preventScroll: true });
+    });
+    tabs[m].addEventListener("click", () => {
+      select(m);
+      history.replaceState(history.state, "", `#${tabs[m].id}`);
+    });
+    return show;
+  });
+
+  function select(index: number) {
+    tabs.forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(i === index));
+      galleries[i].hidden = i !== index;
+    });
+    modes[index](0);
+  }
+  tour.querySelector(".re-modes")!.addEventListener("keydown", (event) => {
+    if (!(event instanceof KeyboardEvent) || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    const other = tabs.find((tab) => tab !== event.target)!;
+    other.click();
+    other.focus({ preventScroll: true });
+  });
+  function followLink() {
+    if (location.hash === "#visits") select(1);
+    if (location.hash === "#shifts") select(0);
+  }
+  followLink();
+  addEventListener("hashchange", followLink);
+  region.addEventListener("change", () => {
+    if (galleries[1].hidden) modes[0](0);
+    else modes[1](1);
+  });
+</script>

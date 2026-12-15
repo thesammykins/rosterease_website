@@ -102,8 +102,8 @@ check(
   "Homepage needs the official App Store download badge",
 );
 check(
-  /Stop copying your roster into your calendar/.test(home) &&
-    /Out visiting clients\?/.test(home),
+  /Plan your shifts/.test(home) &&
+    /or client visits\./.test(home),
   "Missing product-specific headline",
 );
 

@@ -1,0 +1,33 @@
+---
+interface Props { title: string; }
+const { title } = Astro.props;
+---
+
+<nav aria-label={title} class="re-contents">
+  <details>
+    <summary>{title}</summary>
+    <slot />
+  </details>
+</nav>
+
+<script>
+  const contents = document.querySelector<HTMLDetailsElement>(".re-contents details")!;
+  const narrow = matchMedia("(max-width: 760px)");
+  const resize = () => { contents.open = !narrow.matches; };
+  resize();
+  narrow.addEventListener("change", resize);
+  contents.addEventListener("click", (event) => {
+    if (narrow.matches && event.target instanceof Element && event.target.closest("a")) {
+      contents.open = false;
+    }
+  });
+
+  const highlight = () => {
+    for (const link of contents.querySelectorAll("a")) {
+      if (link.hash === location.hash) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  highlight();
+  addEventListener("hashchange", highlight);
+</script>

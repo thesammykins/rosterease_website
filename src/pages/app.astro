@@ -1,216 +1,207 @@
 ---
 import RosterEaseLayout from "../layouts/RosterEaseLayout.astro";
-import DeviceFrame from "../components/DeviceFrame.astro";
-import { screens } from "../lib/screenshots";
-import { devices, type DeviceName } from "../lib/devices";
 import AppStoreBadge from "../components/AppStoreBadge.astro";
+import AppScreenshot from "../components/AppScreenshot.astro";
+import RegionalText from "../components/RegionalText.astro";
+import ScreenshotViewer from "../components/ScreenshotViewer.astro";
+import calendar from "../assets/rosterease/screenshots/1.2/ipad-calendar-month.png";
+import visits from "../assets/rosterease/screenshots/1.2/ipad-field-today.png";
+import folded from "../assets/rosterease/screenshots/1.2/duo-outer-field-next.png";
+import unfolded from "../assets/rosterease/screenshots/1.2/duo-inner-field-today.png";
+import privacy from "../assets/rosterease/screenshots/1.2/iphone-privacy-settings.png";
 import { APP_STORE_URL } from "../lib/rosterease";
 ---
 
 <RosterEaseLayout
   title="The app"
   storeBadgeInFooter={false}
-  description="Explore repeating shift patterns, client visits, on-device Smart Import and the privacy choices that make RosterEase a personal workday planner."
+  description="Explore Shifts and Visits on iPhone and iPad, see what’s new in RosterEase 1.2 and compare Free, Shift Plus and Visits Plus."
 >
-  <div class="re-shell">
-    <section class="re-page-intro">
-      <p class="re-kicker">A closer look</p><h1>
-        Your shifts.<br />Your client visits.
-      </h1><p>
-        Shifts is for a roster that repeats. Visits is for a day of client
-        visits. Both show your week and what's next.
-      </p><nav class="re-subnav" aria-label="On this page">
-        <a href="#shift">Shifts</a><a href="#field">Visits</a><a
-          href="#everyday">Everyday details</a
-        ><a href="#privacy">Privacy</a><a href="#plus">Free & Plus</a>
+  <div class="re-shell re-product">
+    <header class="re-page-intro">
+      <h1>Shifts and visits</h1>
+      <p>Choose Shifts for a workplace <RegionalText text="roster" /> or Visits for a day with clients. Both show your week and what’s next.</p>
+      <nav class="re-subnav" aria-label="On this page">
+        <a href="#shift">Shifts</a>
+        <a href="#field">Visits</a>
+        <a href="#duo">iPhone Duo</a>
+        <a href="#everyday">Smart Import</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#whats-new">What’s new in 1.2</a>
+        <a href="#plus">Free &amp; Plus</a>
       </nav>
-    </section>
+    </header>
     <section class="re-feature" id="shift">
       <div>
-        <p class="re-kicker">Shifts</p><h2>
-          Set your roster once.<br />Change a day in a tap.
-        </h2><p>
-          Add your workplace and your shift pattern, and RosterEase fills in
-          the weeks ahead. Swapped a shift? Change that one day.
-        </p><ul>
-          <li>Day, night and overnight shifts in a repeating rotation.</li><li>
-            One-off, split and double shifts on any date.
-          </li><li>
-            When to leave, start and finish, with notes and check-ins, in Today.
-          </li><li>Optional Apple Calendar sync to a calendar you choose.</li>
-        </ul><a class="re-text-link" href="/help/getting-started/"
-          >Set up your first workplace →</a
-        >
-        <p><a class="re-text-link" href={`${APP_STORE_URL}?ppid=9fe53c81-aa8e-4d72-afe9-c969e0b4d848`}>Shifts on the App Store ↗</a></p>
-      </div><div class="re-feature-visual">
-        <DeviceFrame
-          device="iphone17"
-          screen={screens.shiftCalendar}
-          sizes="(max-width: 720px) 80vw, 320px"
-          eager
-        />
-      </div>
-    </section>
-    <section class="re-feature re-feature--stacked" id="field">
-      <div>
-        <p class="re-kicker">Visits</p><h2>
-          Every visit,<br />in the order you go.
-        </h2><p>
-          Keep your clients, addresses and visit times in one place. Work
-          through your list and tick each visit off as you go.
-        </p><ul>
-          <li>A client directory with visit details and private notes.</li><li>
-            Saved locations shared by several clients.
-          </li><li>
-            Notes with checklists, photos, voice notes and signatures.
-          </li><li>
-            Travel buffers between visits, with optional Maps estimates.
-          </li><li>
-            Today's next stop, directions and completion progress.
-          </li><li>A calendar for looking ahead at your route days.</li>
-        </ul><p class="re-note">
-          You control the visit order. RosterEase does not automatically
-          optimise routes or replace a clinical record or employer scheduling
-          system.
-        </p><a class="re-text-link" href="/help/getting-started/#field"
-          >Set up your visits →</a
-        >
-        <p><a class="re-text-link" href={`${APP_STORE_URL}?ppid=e4b71b49-55c0-46ff-8c39-1ce2734c5b24`}>Visits on the App Store ↗</a></p>
-      </div><div class="re-device-row">
-        {
-          [
-            { device: "ipad" as DeviceName, screen: screens.ipadFieldToday, label: "Today on iPad" },
-            { device: "ipad" as DeviceName, screen: screens.ipadFieldCalendar, label: "Calendar on iPad" },
-          ].map(({ device, screen, label }) => (
-            <a
-              href={screen.light.src}
-              data-screenshot
-              aria-label={`Enlarge ${label} screenshot`}
-              style={`--device-aspect: ${devices[device].frame.width / devices[device].frame.height}`}
-            >
-              <DeviceFrame
-                device={device}
-                screen={screen}
-                sizes="(max-width: 720px) 45vw, 520px"
-              />
-            </a>
-          ))
-        }
-      </div>
-    </section>
-    <section class="re-feature re-feature--stacked" id="duo">
-      <div>
-        <p class="re-kicker">iPhone Duo</p><h2>
-          Folded or open.
-        </h2><p>
-          Today fits the outer display when it's folded. Open it and your coming
-          shifts sit beside the next one.
+        <h2>Change a shift without changing your rotation.</h2>
+        <p>
+          Add your workplace and shift pattern. RosterEase fills in the weeks
+          ahead, including overnight shifts. If you swap a day, select it in
+          Calendar and choose <strong>Change Just This Day</strong>.
         </p>
-      </div><div class="re-device-row">
-        {
-          [
-            { device: "duoOuter" as DeviceName, screen: screens.duoOuterShiftToday, label: "Folded" },
-            { device: "duoInner" as DeviceName, screen: screens.duoInnerShiftToday, label: "Open" },
-          ].map(({ device, screen, label }) => (
-            <a
-              href={screen.light.src}
-              data-screenshot
-              aria-label={`Enlarge ${label} iPhone Duo screenshot`}
-              style={`--device-aspect: ${devices[device].frame.width / devices[device].frame.height}`}
-            >
-              <DeviceFrame
-                device={device}
-                screen={screen}
-                sizes="(max-width: 720px) 60vw, 760px"
-              />
-            </a>
-          ))
-        }
+        <p>
+          You can also add one-off, split or double shifts. Today shows when
+          to leave, start and finish, with your notes and check-ins alongside.
+        </p>
+        <a class="re-text-link" href="/help/getting-started/#shift">Set up your first workplace →</a>
+        <a class="re-text-link" href={`${APP_STORE_URL}?ppid=9fe53c81-aa8e-4d72-afe9-c969e0b4d848`}>Shifts on the App Store ↗</a>
+      </div>
+      <AppScreenshot
+        src={calendar}
+        alt="October on iPad. Tuesday’s day shift and the option to change just that day sit beside the month."
+        sizes="(max-width: 720px) 88vw, min(43vw, 460px)"
+        eager
+      />
+    </section>
+    <section class="re-feature" id="field">
+      <div>
+        <h2>Visit clients in the order you choose.</h2>
+        <p>
+          Add clients, visit times and addresses. Clients can share a location.
+          Allow travel time between stops or turn on Apple Maps estimates.
+        </p>
+        <p>
+          Check in when you arrive. Keep checklists, photos, voice notes and
+          signatures with each client. On iPad, the rest of the day stays in
+          view while you work.
+        </p>
+        <p class="re-note">
+          RosterEase doesn’t <RegionalText text="optimise" /> your route or replace a clinical record
+          or employer scheduling system.
+        </p>
+        <a class="re-text-link" href="/help/getting-started/#field">Set up your visits →</a>
+        <a class="re-text-link" href={`${APP_STORE_URL}?ppid=e4b71b49-55c0-46ff-8c39-1ce2734c5b24`}>Visits on the App Store ↗</a>
+      </div>
+      <AppScreenshot
+        src={visits}
+        alt="On iPad, Priya’s visit and the Finish visit button sit beside today’s six stops."
+        sizes="(max-width: 720px) 88vw, min(43vw, 460px)"
+      />
+    </section>
+    <section class="re-feature" id="duo">
+      <div>
+        <h2>Today on iPhone Duo</h2>
+        <p>
+          Check your next stop on the outer display. Open your phone to see
+          the whole day beside the visit you’re on.
+        </p>
+      </div>
+      <div class="re-device-row" data-gallery>
+        <AppScreenshot src={folded} alt="Daniel’s check-in on the outer display." sizes="(max-width: 720px) 28vw, 220px" />
+        <AppScreenshot src={unfolded} alt="The open display shows two visits complete, Priya in progress and the remaining stops." sizes="(max-width: 720px) 58vw, 430px" />
       </div>
     </section>
     <section class="re-feature-pair" id="everyday">
       <div>
-        <p class="re-kicker">Less retyping</p><h2>
-          Import a roster<br />or client list.
-        </h2><p>
-          Take a photo, open a PDF or paste the text. RosterEase reads it on
-          your phone and shows you the shifts or clients. Check them, fix
-          anything wrong, then add them.
-        </p><p>
-          A dated roster imports as dated shifts, including split or double
-          shifts, or as a repeating rotation. One import covers one workplace.
-        </p><a class="re-text-link" href="/help/smart-import/"
-          >Understand Smart Import →</a
-        >
-      </div><div>
-        <p class="re-kicker">Around your day</p><h2>
-          Check your next shift or visit.
-        </h2><p>
-          In 1.2, arrange widgets on Today to see what’s next. Try “Ask
-          RosterEase about my next shift”. One Siri answer a day is free.
-          With Plus, ask as often as you like and confirm changes by voice.
-        </p><p>
-          Leave times are a guide. If timing is tight, check your roster and
-          the traffic.
-        </p><a class="re-text-link" href="/help/calendar-and-privacy/"
-          >Calendar, Maps and privacy choices →</a
-        >
-      </div>
-    </section>
-    <section class="re-feature-pair" id="privacy">
-      <div>
-        <p class="re-kicker">On-device processing</p><h2>
-          Your device reads it first.
-        </h2><p>
-          No account, no ads. From 1.2, Smart Import can ask Apple’s Private
-          Cloud Compute for help. You decide each time.
-        </p><p>
-          Calendar sync is optional. Private shift notes are
-          excluded from Calendar events unless you enable them. Maps receives
-          address or location text, not client names or private notes.
-        </p><a class="re-text-link" href="/on-device/"
-          >See what stays local and what is shared →</a
-        >
-      </div><div>
-        <p class="re-kicker">Keep a copy</p><h2>A backup you control.</h2><p>
-          Save an encrypted backup when you choose, or weekly to a folder you
-          pick. One backup key, kept in your Keychain, opens them all.
-        </p><p>
-          There is no automatic RosterEase cloud sync. A storage provider you
-          select, such as iCloud Drive, handles your exported file under its own
-          terms.
-        </p><a class="re-text-link" href="/help/backup-and-restore/"
-          >Back up and restore safely →</a
-        >
-      </div>
-    </section>
-    <section class="re-feature-pair" id="plus">
-      <div>
-        <p class="re-kicker">Free & RosterEase Plus</p><h2>
-          Free to start.<br />Plus when you need more.
-        </h2><p>
-          Free includes one workplace in Shifts or five active clients in
-          Visits, with Calendar, widgets, Live Activities and backups. Finishing
-          setup starts a free week of full Plus that doesn't renew.
-        </p><p>
-          Shift Plus adds more workplaces, worked times suggested from location,
-          pinned workplace notes and unlimited Siri answers. Visits Plus adds more clients
-          and includes Shift Plus. Each is monthly or annual; the App Store
-          shows your local price.
-        </p><a class="re-text-link" href="/terms/"
-          >Subscriptions and Terms of Use →</a
-        >
-      </div><div id="beta">
-        <p class="re-kicker">Available now</p><h2>
-          Make your next<br />workday easier.
-        </h2><p>
-          Download RosterEase from the App Store for iPhone and iPad.
-          These screenshots use fictional data; appearance can vary by
-          device and app version.
-        </p><AppStoreBadge /><p>
-          Want to help test upcoming features? <a href="/beta/">Explore beta access</a>.
+        <h2>Import a <RegionalText text="roster" /> or client list.</h2>
+        <p>
+          Take a photo, open a PDF or paste the text. Check the shifts or
+          clients and correct any mistakes before you add them. A dated
+          <RegionalText text="roster" /> can become individual shifts or a repeating rotation.
+          Each import covers one workplace.
         </p>
+        <a class="re-text-link" href="/help/smart-import/">How Smart Import works →</a>
       </div>
+      <div>
+        <h2>Keep an encrypted backup.</h2>
+        <p>
+          Save a copy when you choose or set up a weekly backup. Pick a folder
+          and keep the backup key in your Keychain. If you choose a provider
+          such as iCloud Drive, its terms apply. RosterEase doesn’t keep a cloud copy.
+        </p>
+        <a class="re-text-link" href="/help/backup-and-restore/">Back up and restore safely →</a>
+      </div>
+    </section>
+    <section class="re-feature" id="privacy">
+      <div>
+        <h2>Choose which details to show.</h2>
+        <p>
+          Hide details in widgets, notifications, Live Activities and Siri
+          answers separately in <strong>Settings › Privacy</strong>.
+        </p>
+        <p>
+          Calendar sync is optional. You can include each day’s Shift info in
+          events. Private notes stay in RosterEase. Maps receives location
+          text without client names or notes.
+        </p>
+        <a class="re-text-link" href="/on-device/">What stays on your device →</a>
+      </div>
+      <AppScreenshot
+        src={privacy}
+        alt="Privacy settings on iPhone, with separate switches for notifications, widgets, Live Activities, Siri and app previews."
+        sizes="min(70vw, 248px)"
+      />
+    </section>
+    <section id="whats-new" class="re-feature-pair re-disclosures">
+      <div>
+        <a class="re-text-link" href="/">‹ Back to RosterEase</a>
+        <h2>What’s new in 1.2</h2>
+        <p>In the app, open Settings › About › What’s New in 1.2 for the changes in your mode.</p>
+      </div>
+      <div>
+        <details name="changes" open>
+          <summary>Arrange Today like your Home Screen</summary>
+          <p>On Today, open <strong>••• › Edit widgets</strong>. Move and resize the widgets you use, remove the ones you don’t and add others.</p>
+        </details>
+        <details name="changes">
+          <summary>Set a mood across the app</summary>
+          <p>Choose a mood in <strong>Settings › Appearance</strong>. The light behind Today, Calendar, Workplaces or Clients, and Settings changes <RegionalText text="colour" /> through the day.</p>
+        </details>
+        <details name="changes">
+          <summary>Mark the week done</summary>
+          <p>When the week’s shifts are over, Today offers to mark them done together. <RegionalText text="Untick" /> a shift you didn’t work to record it as <strong>Not working</strong>.</p>
+        </details>
+        <details name="changes">
+          <summary>Ask Siri about your day</summary>
+          <p>
+            Try “Ask RosterEase about my next shift”. One answer a day is free,
+            plus four guided questions you can each try once a day. With Plus,
+            ask as often as you like and tell Siri to mark work done or record
+            time off. You confirm each change.
+            <a href="/help/siri/">Siri and Shortcuts</a>
+          </p>
+        </details>
+        <details name="changes">
+          <summary>Review what Smart Import sends</summary>
+          <p>
+            Smart Import reads on your device first. If it needs help, you can
+            review what it would send to Apple’s Private Cloud Compute, then
+            send or cancel. It asks each time. If dates have no year, you can
+            choose it before importing. <a href="/help/smart-import/#assist">How Smart Import works</a>
+          </p>
+        </details>
+      </div>
+    </section>
+    <section id="plus" class="re-feature-pair re-disclosures">
+      <div>
+        <a class="re-text-link" href="/">‹ Back to RosterEase</a>
+        <h2>Free &amp; Plus</h2>
+        <p>Finishing your first setup starts a free week of Plus. It ends automatically. Everything you saved stays.</p>
+      </div>
+      <div>
+        <details name="plans" open>
+          <summary>Free</summary>
+          <p>Plan shifts at one workplace or visits for up to five active clients. Calendar, widgets, Live Activities, backups and one Siri answer a day are included.</p>
+        </details>
+        <details name="plans">
+          <summary>Shift Plus</summary>
+          <p>Add workplaces, see suggested worked times from location and pin workplace notes. Ask Siri as often as you like and confirm changes by voice.</p>
+        </details>
+        <details name="plans">
+          <summary>Visits Plus</summary>
+          <p>Add more active clients and ask Siri to check you in or finish a visit. Visits Plus includes Shift Plus.</p>
+        </details>
+        <p>Both plans are monthly or annual. The App Store shows your local price. <a href="/help/plus-plans/">Compare plans</a></p>
+      </div>
+    </section>
+    <section class="re-closing" id="beta">
+      <div>
+        <h2>RosterEase for iPhone and iPad</h2>
+        <p>These screenshots use fictional work and client details.</p>
+        <a class="re-text-link" href="/terms/">Subscriptions and Terms of Use →</a>
+      </div>
+      <AppStoreBadge />
     </section>
   </div>
+  <ScreenshotViewer />
 </RosterEaseLayout>

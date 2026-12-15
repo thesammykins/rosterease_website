@@ -1,54 +1,35 @@
 ---
+import { Image } from "astro:assets";
 import RosterEaseLayout from "../layouts/RosterEaseLayout.astro";
-import DeviceFrame from "../components/DeviceFrame.astro";
-import { screens } from "../lib/screenshots";
 import AppStoreBadge from "../components/AppStoreBadge.astro";
-import ModeChapter from "../components/ModeChapter.astro";
-import DeviceShowcase from "../components/DeviceShowcase.astro";
-const shiftSteps = [
+import AppTour from "../components/AppTour.astro";
+import RegionalText from "../components/RegionalText.astro";
+import ScreenshotViewer from "../components/ScreenshotViewer.astro";
+import shifts from "../assets/rosterease/hero/shifts-front.png";
+import shiftsBack from "../assets/rosterease/hero/shifts-back.webp";
+import shiftsLeft from "../assets/rosterease/hero/shifts-left.webp";
+import shiftsRight from "../assets/rosterease/hero/shifts-right.webp";
+import visits from "../assets/rosterease/hero/visits-front.png";
+import visitsBack from "../assets/rosterease/hero/visits-back.webp";
+import visitsLeft from "../assets/rosterease/hero/visits-left.webp";
+import visitsRight from "../assets/rosterease/hero/visits-right.webp";
+
+const phones = [
   {
-    title: "Snap the roster, done",
-    text: "Take a photo of the roster on the wall, or paste it in. Every shift goes in for you. No typing it all out again.",
-    href: "/help/smart-import/",
-    link: "How importing works",
-    screen: screens.shiftImport,
+    name: "Shifts",
+    front: shifts,
+    back: shiftsBack,
+    left: shiftsLeft,
+    right: shiftsRight,
+    alt: "Today shows when to leave for a 7 am shift: 6:35 am.",
   },
   {
-    title: "Swaps take a tap",
-    text: "Swapped or picked up a shift? Change that day and you're done. Turn on Calendar Sync and your phone's calendar keeps up.",
-    href: "/help/shift-changes/",
-    link: "Change one day",
-    screen: screens.shiftCalendar,
-  },
-  {
-    title: "Know when to leave",
-    text: "Today tells you when to head off, when you start and when you finish.",
-    href: "/app/#shift",
-    link: "More about Shifts",
-    screen: screens.shiftToday,
-  },
-];
-const fieldSteps = [
-  {
-    title: "Add your clients in one go",
-    text: "Take a photo of your client list or open the file. No typing them in one by one.",
-    href: "/help/smart-import/",
-    link: "How importing works",
-    screen: screens.fieldImport,
-  },
-  {
-    title: "See your week of visits",
-    text: "Every day shows how many visits you have and how many are done.",
-    href: "/help/visit-routes/",
-    link: "Plan your visits",
-    screen: screens.fieldCalendar,
-  },
-  {
-    title: "Go from visit to visit",
-    text: "Who's next, when to leave, and check in with one tap. Your notes stay with each client.",
-    href: "/app/#field",
-    link: "More about Visits",
-    screen: screens.fieldToday,
+    name: "Visits",
+    front: visits,
+    back: visitsBack,
+    left: visitsLeft,
+    right: visitsRight,
+    alt: "Today shows Daniel’s 9:15 am visit, directions and Check in.",
   },
 ];
 ---
@@ -56,154 +37,77 @@ const fieldSteps = [
 <RosterEaseLayout
   title="RosterEase"
   storeBadgeInFooter={false}
-  description="Take a photo of your roster and every shift goes in. For shift workers and anyone visiting clients, on iPhone and iPad."
+  description="Plan shifts or client visits on iPhone and iPad. Import your roster, check when to leave and see who’s next."
 >
-  <section class="re-shell re-hero" data-motion-sequence>
-    <div class="re-hero-copy">
-      <h1 class="re-hero-title">
-        Stop copying your roster into your calendar.
-      </h1>
-      <span class="re-rule" aria-hidden="true"></span>
-      <p>
-        Take a photo of your roster and every shift goes in. Swaps take a
-        tap. Out visiting clients? Your visits, notes and check-ins live here
-        too.
-      </p>
-      <AppStoreBadge />
-      <p class="re-availability">Available now for iPhone and iPad</p>
-    </div>
-    <div
-      class="re-hero-stage"
-      aria-label="RosterEase shift calendar and client visits screens"
-    >
-      <div class="re-hero-screens">
-        <div class="re-hero-screen re-hero-shift">
-          <DeviceFrame
-            device="iphone17"
-            screen={screens.shiftCalendar}
-            eager
-            draggable={false}
-            sizes="(max-width: 720px) min(229px, calc((100vw - 102px) / 2)), (max-width: 1120px) 240px, 300px"
-          />
+  <section class="re-hero">
+    <div class="re-shell re-hero-inner">
+      <div class="re-hero-copy">
+        <h1>Plan your shifts<br /><em>or client visits.</em></h1>
+        <p>
+          Photograph your <RegionalText text="roster" /> and review the shifts
+          before saving. Visiting clients? See who’s next and when to leave.
+        </p>
+        <div class="re-hero-actions">
+          <AppStoreBadge />
+          <a class="re-text-link" href="/app/#whats-new" data-astro-prefetch>
+            What’s new in 1.2 <span aria-hidden="true">›</span>
+          </a>
         </div>
-        <div class="re-hero-screen re-hero-field">
-          <DeviceFrame
-            device="iphone17"
-            screen={screens.fieldToday}
-            eager
-            draggable={false}
-            sizes="(max-width: 720px) min(229px, calc((100vw - 102px) / 2)), (max-width: 1120px) 240px, 300px"
-          />
-        </div>
+        <p class="re-availability">Free to start on iPhone and iPad</p>
       </div>
-      <div class="re-stage-caption">
-        <a href="#shifts">Shift work</a><a href="#visits">Visiting clients</a>
+      <div class="re-hero-stage">
+        {phones.map(({ name, front, back, left, right, alt }) => (
+          <div>
+            <div class="re-phone-shadow"></div>
+            <div class="re-phone">
+              <Image
+                class="re-hero-screen"
+                src={front}
+                alt={alt}
+                widths={[160, 240, 320, 400, 600]}
+                sizes="(max-width: 640px) min(31.25vw, 130px), min(15vw, 191px)"
+                format="webp"
+                quality={95}
+                draggable="false"
+                priority
+              />
+              <template>
+                <img class="re-phone-back" src={back.src} alt="" />
+                <img class="re-phone-left" src={left.src} alt="" />
+                <img class="re-phone-right" src={right.src} alt="" />
+                {[-3, -2, -1, 0, 1, 2, 3].map((n) => (
+                  <span style={`transform: translateZ(${n * 0.016}em)`}></span>
+                ))}
+              </template>
+              <button type="button" aria-label={`Nudge the ${name} iPhone`}
+                aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight"></button>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
-  <div class="re-chapters" id="screens">
-    <nav class="re-chapter-nav" aria-label="Modes">
-      <a href="#shifts" aria-current="true">Shift work</a
-      ><a href="#visits">Visiting clients</a>
-    </nav>
-    <ModeChapter
-      id="shifts"
-      mode="shift"
-      title="Shift work"
-      who="Nurses, cooks, diner and café staff, retail and warehouse workers. One workplace or a few."
-      steps={shiftSteps}
-    />
-    <ModeChapter
-      id="visits"
-      mode="field"
-      title="Visiting clients"
-      who="Cleaners, dog walkers, pet groomers, gardeners, tradies, carers. Anyone on the road between clients."
-      steps={fieldSteps}
-    />
-  </div>
-  <DeviceShowcase />
-  <section class="re-shell re-closing re-closing--privacy" data-motion-sequence>
-    <span class="re-privacy-symbol" aria-hidden="true"
-      ><svg
-        width="32"
-        height="32"
-        viewBox="0 0 32 32"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        ><rect x="7" y="14" width="18" height="14" rx="3"></rect><path
-          d="M11 14V9a5 5 0 0 1 10 0v5"></path></svg
-      ></span
-    >
+  <AppTour />
+  <section class="re-shell re-closing">
     <div>
-      <h2>Your device reads it first.</h2><p>
-        No account, no ads. From 1.2, Smart Import can ask Apple’s Private
-        Cloud Compute for help. You decide each time.
-      </p><a class="re-text-link" href="/on-device/"
-        >What stays on your device <span aria-hidden="true">→</span></a
-      >
+      <h2>Your device reads it first.</h2>
+      <p>
+        You don’t need an account. If Smart Import needs help, you can review
+        what it would send to Apple’s Private Cloud Compute. You decide each time.
+      </p>
+      <a class="re-text-link" href="/on-device/">What stays on your device →</a>
     </div>
-    <div class="re-closing-help">
-      <p>Getting set up?</p><a class="re-text-link" href="/help/"
-        >Help with setup and settings <span aria-hidden="true">→</span></a
-      >
+    <div>
+      <h2>Getting started</h2>
+      <a class="re-text-link" href="/help/getting-started/">Set up your first schedule →</a>
+      <a class="re-text-link" href="/app/#plus">Compare Free &amp; Plus →</a>
     </div>
   </section>
+  <ScreenshotViewer />
 </RosterEaseLayout>
 
 <script>
-  const host = document.querySelector<HTMLElement>(".re-hero-stage");
-  const desktop = matchMedia(
-    "(min-width: 1121px) and (hover: hover) and (pointer: fine)",
-  );
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  // A desktop viewport alone does not justify a model download on a metered connection.
-  const connection = (
-    navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string };
-    }
-  ).connection;
-  let generation = 0;
-  let cleanup: (() => void) | undefined;
-  async function enhance() {
-    const current = ++generation;
-    cleanup?.();
-    cleanup = undefined;
-    if (
-      !host ||
-      !desktop.matches ||
-      reduced.matches ||
-      connection?.saveData ||
-      ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "")
-    )
-      return;
-    try {
-      // Keep initial image requests ahead of the optional Three.js download.
-      await Promise.all(
-        [...host.querySelectorAll<HTMLImageElement>("img")].map((image) =>
-          image.decode(),
-        ),
-      );
-      if (current !== generation || document.hidden) return;
-      const bounds = host.getBoundingClientRect();
-      if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
-      const { mountHeroScene } = await import("../scripts/hero-scene");
-      if (current !== generation) return;
-      const dispose = await mountHeroScene(host);
-      if (current !== generation) dispose?.();
-      else cleanup = dispose;
-    } catch (error) {
-      console.info("3D hero unavailable; retaining static screenshots.", error);
-    }
-  }
-  function scheduleEnhancement() {
-    if ("requestIdleCallback" in window)
-      window.requestIdleCallback(enhance, { timeout: 1500 });
-    else setTimeout(enhance, 200);
-  }
-  host?.addEventListener("dragstart", (event) => event.preventDefault());
-  desktop.addEventListener("change", enhance);
-  reduced.addEventListener("change", enhance);
-  if (document.readyState === "complete") scheduleEnhancement();
-  else window.addEventListener("load", scheduleEnhancement, { once: true });
+  import { mountHeroScene } from "../scripts/hero-scene";
+
+  mountHeroScene(document.querySelector<HTMLElement>(".re-hero-stage")!);
 </script>

@@ -1,41 +1,100 @@
 ---
 import RosterEaseLayout from "../../layouts/RosterEaseLayout.astro";
-import { guides } from "../../lib/guides";
+import HelpText from "../../components/HelpText.astro";
+import { guides, type Guide } from "../../lib/guides";
+
+const topics = [...new Set(guides.map((guide) => guide.topic))];
+function searchText(guide: Guide) {
+  return [
+    guide.slug,
+    guide.description,
+    ...guide.sections.flatMap((s) => [s.title, ...s.paragraphs, ...s.steps ?? [], ...s.after ?? []]),
+  ].join(" ");
+}
 ---
 
 <RosterEaseLayout
   title="Help guides"
   description="Practical RosterEase guides for setup, plans, imports, shifts and visits, records, privacy and backups."
 >
-  <div class="re-shell">
-    <section class="re-page-intro">
-      <p class="re-kicker">Help guides</p><h1>
-        Set up and use<br />RosterEase.
-      </h1><p>
-        Get your first plan in place, understand an import, or check a setting
-        before you change it. Watch a walkthrough or follow the written steps.
-      </p><p>
-        These guides cover RosterEase 1.1.1 and include changes in 1.2.
-        Check your version in Settings &gt; About.
-      </p>
-    </section><div class="re-guide-list">
-      {
-        guides.map((guide) => (
-          <a class="re-guide-link" href={`/help/${guide.slug}/`}>
-            <>
-              <h2>{guide.title}</h2>
-              <p>{guide.description}</p>
-              <span>Read or watch →</span>
-            </>
-          </a>
-        ))
-      }
-    </div><section class="re-closing">
-      <div>
-        <h2>Still need a hand?</h2><p>
-          Tell us what you were trying to do and where it stopped working.
-        </p><a class="re-text-link" href="/contact/">Contact support →</a>
-      </div>
+  <div class="re-shell re-help-index">
+    <header class="re-page-intro">
+      <h1>Help guides</h1>
+      <search class="re-search" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.2" /><path d="m15.3 15.4 6 6" />
+        </svg>
+        <input aria-label="Search help" type="search" placeholder="Search help" />
+        <button type="button" aria-label="Clear search" hidden>×</button>
+      </search>
+    </header>
+    <div class="re-topics">
+      {topics.map((topic) => (
+        <section>
+          <h2>{topic}</h2>
+          {guides.filter((guide) => guide.topic === topic).map((guide) => (
+            <a href={`/help/${guide.slug}/`} data-search={searchText(guide)}><span><HelpText text={guide.title} /></span></a>
+          ))}
+        </section>
+      ))}
+    </div>
+    <section class="re-search-results" hidden>
+      <h2 aria-live="polite" aria-atomic="true"></h2>
+      <div></div>
+      <button type="button" class="re-text-link">Show all guides</button>
     </section>
+    <a class="re-text-link" href="/contact/">Contact support →</a>
   </div>
 </RosterEaseLayout>
+
+<script>
+  import { terms } from "../../lib/regional-terms";
+
+  const search = document.querySelector<HTMLElement>(".re-search")!;
+  const input = search.querySelector("input")!;
+  const clear = search.querySelector("button")!;
+  const topics = document.querySelector<HTMLElement>(".re-topics")!;
+  const results = document.querySelector<HTMLElement>(".re-search-results")!;
+  const list = results.querySelector("div")!;
+  const showAll = results.querySelector("button")!;
+  const spellings = new Map<string, string>();
+  for (const [au, { gb, us }] of Object.entries(terms)) {
+    if (gb) spellings.set(gb, au);
+    spellings.set(us, au);
+  }
+  const normalise = (text: string) => text.toLowerCase()
+    .replace(/\b[a-z]+\b/g, (word) => spellings.get(word) ?? word)
+    .replace(/[^\p{L}\d]+/gu, " ").trim();
+  const guides = [...topics.querySelectorAll("a")].map((link) => {
+    const text = normalise(link.dataset.search!);
+    delete link.dataset.search;
+    return { title: normalise(link.textContent!), text, link };
+  });
+
+  function filter() {
+    const query = normalise(input.value);
+    clear.hidden = !input.value;
+    topics.hidden = !!query;
+    results.hidden = !query;
+    if (!query) return;
+
+    const matches = guides.filter(({ title, text }) => title.includes(query) || text.includes(query));
+    matches.sort((a, b) => Number(b.title.includes(query)) - Number(a.title.includes(query)));
+    list.replaceChildren(...matches.map(({ link }) => link.cloneNode(true)));
+    results.querySelector("h2")!.textContent = matches.length
+      ? `${matches.length} ${matches.length === 1 ? "guide" : "guides"}`
+      : "No matching guides";
+    showAll.hidden = !!matches.length;
+  }
+
+  search.hidden = false;
+  input.addEventListener("input", filter);
+  addEventListener("pageshow", filter);
+  for (const button of [clear, showAll]) {
+    button.addEventListener("click", () => {
+      input.value = "";
+      filter();
+      input.focus();
+    });
+  }
+</script>

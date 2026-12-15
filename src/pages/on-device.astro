@@ -1,5 +1,6 @@
 ---
 import RosterEaseLayout from "../layouts/RosterEaseLayout.astro";
+import RegionalText from "../components/RegionalText.astro";
 ---
 
 <RosterEaseLayout
@@ -8,10 +9,9 @@ import RosterEaseLayout from "../layouts/RosterEaseLayout.astro";
 >
   <div class="re-shell">
     <section class="re-page-intro">
-      <p class="re-kicker">On your device</p><h1>
-        Imports start<br />on your device.
-      </h1><p>
-        You can import a roster or client list without sending it to a cloud
+      <h1>Imports start on your device.</h1>
+      <p>
+        You can import a <RegionalText text="roster" /> or client list without sending it to a cloud
         service. From 1.2, if your iPhone or iPad needs help reading it, you can
         choose Apple’s Private Cloud Compute. Check the text or pages listed
         before you tap Send. Cancel to keep working on your device.
@@ -19,7 +19,7 @@ import RosterEaseLayout from "../layouts/RosterEaseLayout.astro";
     </section><article class="re-prose">
       <section>
         <h2>Stored and processed locally</h2><p>
-          Roster, workplace, client, visit and preference data is stored
+          <RegionalText text="Roster" />, workplace, client, visit and preference data is stored
           locally. Text recognition runs on your device. There is
           no RosterEase account to create, no advertising and no app analytics.
         </p><p>
@@ -35,10 +35,17 @@ import RosterEaseLayout from "../layouts/RosterEaseLayout.astro";
         </p><dl class="re-data-list">
           <div>
             <dt>Calendar sync</dt><dd>
-              Writes schedule information to the calendar you select. Private
-              shift notes are excluded unless you enable their inclusion. Your
-              calendar provider and sharing settings determine who can see those
-              events.
+              Shifts can write your shift and workplace to the calendar you
+              choose. Turn on <strong>Include Shift Info</strong> to add each
+              day’s Shift info. Private notes stay in the app. Your calendar
+              provider and sharing settings determine who can see the events.
+            </dd>
+          </div>
+          <div>
+            <dt>Siri and Shortcuts</dt><dd>
+              If you turn on <RegionalText text="roster" /> answers, RosterEase passes the answer to
+              Siri. Client names are off by default. Apple handles Siri requests.
+              You confirm changes before RosterEase saves them.
             </dd>
           </div>
           <div>
@@ -76,10 +83,10 @@ import RosterEaseLayout from "../layouts/RosterEaseLayout.astro";
       </section>
       <section>
         <h2>For work where privacy matters.</h2><p>
-          People working in health or community care can import a roster without
+          People working in health or community care can import a <RegionalText text="roster" /> without
           uploading it to a cloud AI service.
         </p><p>
-          Use only information your organisation permits on your device. Keep
+          Use only information your <RegionalText text="organisation" /> permits on your device. Keep
           client details to what you need for planning, and check workplace
           rules before using Private Cloud Compute, enabling Calendar sharing, using Maps or saving a backup
           with a provider.
@@ -87,7 +94,7 @@ import RosterEaseLayout from "../layouts/RosterEaseLayout.astro";
           RosterEase is a personal planner, not a clinical record system. We do
           not claim healthcare compliance or approval for a particular
           workplace. Suitability also depends on device security, permitted use
-          and your organisation's requirements.
+          and your <RegionalText text="organisation" />’s requirements.
         </p>
       </section>
       <section>

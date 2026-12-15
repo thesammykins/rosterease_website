@@ -1,74 +1,49 @@
 ---
 import RosterEaseLayout from "../../layouts/RosterEaseLayout.astro";
-import DeviceFrame from "../../components/DeviceFrame.astro";
+import Contents from "../../components/Contents.astro";
 import HelpText from "../../components/HelpText.astro";
 import NarratedGuide from "../../components/NarratedGuide.astro";
 import catalogue from "../../assets/rosterease/support-guides/catalogue.json";
 import { guides, type Guide } from "../../lib/guides";
-import { helpScreens } from "../../lib/screenshots";
+
 export function getStaticPaths() {
   return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
 }
 interface Props { guide: Guide; }
 const { guide } = Astro.props;
 const recordings = catalogue.filter((recording) => recording.article === guide.slug);
+const videos = recordings.length === 1 ? "Video" : "Videos";
 ---
 
 <RosterEaseLayout title={guide.title} description={guide.description}>
-  <div class="re-shell">
-    <header class="re-help-intro">
-      <a class="re-breadcrumb" href="/help/">← All help guides</a>
-      <h1>{guide.title}</h1>
-      <p class="re-help-intro__description">{guide.description}</p>
-      <p class="re-help-intro__version">
-        Walkthroughs show RosterEase 1.1.1. Written steps include changes in 1.2.
-        Check your version in Settings &gt; About.
-      </p>
+  <div class="re-shell re-reader">
+    <header class="re-page-intro">
+      <a class="re-breadcrumb" href="/help/">‹ All help guides</a>
+      <h1><HelpText text={guide.title} /></h1>
+      <p><HelpText text={guide.description} /></p>
     </header>
-    <div class="re-help-layout">
-      <nav class="re-help-contents" aria-label="Guide contents">
-        <details open data-help-contents>
-          <summary>In this guide</summary>
-          <div>
-            <a href="#watch">Video guides</a>
-            {guide.sections.map((section) => <a href={`#${section.id}`}>{section.title}</a>)}
-          </div>
-        </details>
-      </nav>
-      <article class="re-prose re-help-article">
-        <section id="watch" aria-labelledby="watch-heading" class="re-help-watch">
-          <h2 id="watch-heading">Watch a walkthrough</h2>
-          <div class="re-support-guides">
-            {recordings.map((recording) => <NarratedGuide guide={recording} />)}
-          </div>
+    <div class="re-reading-layout">
+      <Contents title="In this guide">
+        {guide.sections.map((section) => <a href={`#${section.id}`}><span><HelpText text={section.title} /></span></a>)}
+        <a href="#watch">{videos} from 1.1.1</a>
+      </Contents>
+      <article class="re-prose">
+        {guide.sections.map((section) => (
+          <section id={section.id} tabindex="-1">
+            <h2><HelpText text={section.title} /></h2>
+            {section.paragraphs.map((paragraph) => <p><HelpText text={paragraph} /></p>)}
+            {section.steps && (
+              <ol>
+                {section.steps.map((step) => <li><HelpText text={step} /></li>)}
+              </ol>
+            )}
+            {section.after?.map((paragraph) => <p><HelpText text={paragraph} /></p>)}
+          </section>
+        ))}
+        <section id="watch" aria-labelledby="watch-heading" tabindex="-1">
+          <h2 id="watch-heading">{videos} from RosterEase 1.1.1</h2>
+          {recordings.map((recording) => <NarratedGuide guide={recording} />)}
         </section>
-        {
-          guide.sections.map((section) => (
-            <section id={section.id} class:list={{ "re-help-section--media": Boolean(section.screens) }}>
-              <div>
-                <h2>{section.title}</h2>
-                {section.paragraphs.map((paragraph) => <p><HelpText text={paragraph} /></p>)}
-                {section.steps && (
-                  <ol class="re-help-steps">
-                    {section.steps.map((step) => <li><HelpText text={step} /></li>)}
-                  </ol>
-                )}
-                {section.after?.map((paragraph) => <p><HelpText text={paragraph} /></p>)}
-              </div>
-              {section.screens && (
-                <div class="re-help-media">
-                  {section.screens.map((name) => (
-                    <DeviceFrame
-                      device="iphone17"
-                      screen={helpScreens[name]}
-                      sizes="(max-width: 720px) 80vw, 240px"
-                    />
-                  ))}
-                </div>
-              )}
-            </section>
-          ))
-        }
         <section>
           <h2>Need more help?</h2>
           <p><a href="/contact/">Contact support</a> with your build number and the step you reached. Please redact personal or workplace-confidential details from any examples.</p>
@@ -78,14 +53,3 @@ const recordings = catalogue.filter((recording) => recording.article === guide.s
     </div>
   </div>
 </RosterEaseLayout>
-
-<script>
-  const contents = document.querySelector<HTMLDetailsElement>("[data-help-contents]")!;
-  const narrow = matchMedia("(max-width: 1080px)");
-  const updateContents = () => { contents.open = !narrow.matches; };
-  updateContents();
-  narrow.addEventListener("change", updateContents);
-  contents.addEventListener("click", (event) => {
-    if (narrow.matches && event.target instanceof Element && event.target.closest("a")) contents.open = false;
-  });
-</script>

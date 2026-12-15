@@ -1,7 +1,6 @@
-import type { HelpScreen } from "./screenshots";
-
 export interface Guide {
   slug: string;
+  topic: "Getting started" | "Shifts and visits" | "Work records" | "Settings and privacy";
   title: string;
   description: string;
   sections: {
@@ -11,7 +10,6 @@ export interface Guide {
     steps?: string[];
     // Notes that read after the steps, such as follow-ups and cautions.
     after?: string[];
-    screens?: HelpScreen[];
   }[];
 }
 
@@ -20,12 +18,12 @@ export interface Guide {
 export const guides: Guide[] = [
   {
     slug: "getting-started",
+    topic: "Getting started",
     title: "Set up your first schedule",
     description: "Set up a repeating shift pattern or a day of client visits.",
     sections: [
       {
         id: "before-you-start",
-        screens: ["getting-started"],
         title: "Start with your own schedule",
         paragraphs: [
           "Install RosterEase from the App Store and open the app. You do not need a RosterEase account.",
@@ -35,7 +33,6 @@ export const guides: Guide[] = [
       },
       {
         id: "shift",
-        screens: ["getting-started-preview"],
         title: "For shift work",
         paragraphs: [
           "In Shifts, enter your roster yourself or use Smart Import and review the result.",
@@ -87,6 +84,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "plus-plans",
+    topic: "Getting started",
     title: "Free and RosterEase Plus",
     description: "What the free plan includes, what Plus adds and how the setup trial works.",
     sections: [
@@ -102,7 +100,6 @@ export const guides: Guide[] = [
       },
       {
         id: "plus",
-        screens: ["plus-plans-sheet"],
         title: "What Plus adds",
         paragraphs: [
           "Shift Plus adds more workplaces, worked times suggested from location, pinned workplace notes, unlimited Siri roster answers, Siri actions and more AI import assists.",
@@ -112,7 +109,6 @@ export const guides: Guide[] = [
       },
       {
         id: "trial",
-        screens: ["plus-plans"],
         title: "Your trial and subscribing",
         paragraphs: [
           "Finishing setup starts a free week of full Plus. Nothing is charged and nothing renews. The trial is given once. Resetting app data doesn’t start another, and reinstalling usually doesn’t either.",
@@ -134,6 +130,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "smart-import",
+    topic: "Getting started",
     title: "Import a roster or client list",
     description:
       "What Smart Import supports, what to check, and how to handle a result that needs work.",
@@ -171,7 +168,6 @@ export const guides: Guide[] = [
       },
       {
         id: "review",
-        screens: ["shiftImport", "fieldImport"],
         title: "Review before applying",
         paragraphs: [
           "Extracted text can contain mistakes. The review step is where you check the proposed changes, warnings and source rows before applying them.",
@@ -205,6 +201,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "shift-changes",
+    topic: "Shifts and visits",
     title: "Change a shift or your rotation",
     description: "One-off changes, extra shifts, short-rest warnings and roster change notes.",
     sections: [
@@ -223,7 +220,6 @@ export const guides: Guide[] = [
       },
       {
         id: "extra",
-        screens: ["shiftCalendar"],
         title: "Add a split or double shift",
         paragraphs: [
           "Two shifts on one day make a split or double shift. Adding one doesn’t remove what’s already there.",
@@ -243,7 +239,6 @@ export const guides: Guide[] = [
       },
       {
         id: "changed",
-        screens: ["shift-changes-today"],
         title: "What changed since you last looked",
         paragraphs: [
           "Today compares your roster with what it last showed you and lists days that changed, such as “Changed since Mon: Sat now Night 7:00 pm”. Changes from Calendar, an import or a rotation edit all count. Dismissing the note accepts the roster as it is now.",
@@ -253,6 +248,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "recording-an-absence",
+    topic: "Shifts and visits",
     title: "Record an absence",
     description: "Mark a shift you aren’t working without changing your rotation.",
     sections: [
@@ -290,12 +286,12 @@ export const guides: Guide[] = [
   },
   {
     slug: "notes-and-check-ins",
+    topic: "Work records",
     title: "Notes and check-ins",
     description: "Write dated notes, add optional captures and record check-in times.",
     sections: [
       {
         id: "notes",
-        screens: ["notes-and-check-ins"],
         title: "Notes",
         paragraphs: [
           "In Shifts, a note is saved with its workplace and the date of the shift. In Visits, check in to a visit from Today to add notes for that client. The first line of a note becomes its title.",
@@ -312,7 +308,6 @@ export const guides: Guide[] = [
       },
       {
         id: "check-ins",
-        screens: ["notes-and-check-ins-check-in"],
         title: "Check in and out",
         paragraphs: [
           "Each check-in records the device time in that shift’s notes, without a location.",
@@ -331,12 +326,12 @@ export const guides: Guide[] = [
   },
   {
     slug: "how-your-records-work",
+    topic: "Work records",
     title: "How your records work",
     description: "What a saved note keeps, what a signature shows, and what records can’t prove.",
     sections: [
       {
         id: "kept",
-        screens: ["how-your-records-work"],
         title: "What a note can keep",
         paragraphs: [
           "Records stay on your device unless you turn on a feature that shares them.",
@@ -375,12 +370,12 @@ export const guides: Guide[] = [
   },
   {
     slug: "location-review",
+    topic: "Work records",
     title: "Suggest worked times from location",
     description: "How location review notices arrivals at a pinned workplace, the access it needs, and what happens without Plus.",
     sections: [
       {
         id: "what",
-        screens: ["location-review"],
         title: "What it does",
         paragraphs: [
           "In Shifts, location review notices when you arrive at and leave a workplace whose pin you’ve confirmed, then suggests those times for you to confirm. It never records a shift on its own.",
@@ -416,12 +411,12 @@ export const guides: Guide[] = [
   },
   {
     slug: "visit-routes",
+    topic: "Shifts and visits",
     title: "How visit routes are built",
     description: "Where route days come from, when they change and which visits are protected.",
     sections: [
       {
         id: "built",
-        screens: ["visit-routes", "visit-routes-shared-location"],
         title: "Where routes come from",
         paragraphs: [
           "In Visits, RosterEase plans the next two weeks from your active clients, your work days and each client’s visit days.",
@@ -456,12 +451,12 @@ export const guides: Guide[] = [
   },
   {
     slug: "travel-time",
+    topic: "Shifts and visits",
     title: "Leave-by times and travel estimates",
     description: "How RosterEase works out when to leave, what the buffer does, and what Apple Maps receives.",
     sections: [
       {
         id: "leave-by",
-        screens: ["shiftToday"],
         title: "How leave-by is worked out",
         paragraphs: [
           "Leave-by is your start time minus the travel time RosterEase allows. Without an Apple Maps estimate, that is your travel buffer. With one, it is the estimated drive plus your buffer.",
@@ -470,7 +465,6 @@ export const guides: Guide[] = [
       },
       {
         id: "buffer",
-        screens: ["travel-time-settings"],
         title: "Set your buffer and start location",
         paragraphs: [
           "Leave-by uses the buffer whenever there’s no Apple Maps estimate.",
@@ -493,13 +487,13 @@ export const guides: Guide[] = [
   },
   {
     slug: "calendar-and-privacy",
+    topic: "Settings and privacy",
     title: "Choose what leaves the app",
     description:
       "Understand Calendar sync, Maps, private notes and app permissions.",
     sections: [
       {
         id: "calendar",
-        screens: ["calendar-and-privacy"],
         title: "Turn on Calendar Sync",
         paragraphs: [
           "Visits does not have Calendar Sync.",
@@ -550,6 +544,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "live-activities",
+    topic: "Settings and privacy",
     title: "Follow your work on the Lock Screen",
     description: "What the RosterEase Live Activity shows, when it appears and how to keep it private.",
     sections: [
@@ -599,6 +594,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "siri",
+    topic: "Getting started",
     title: "Use Siri and Shortcuts",
     description: "What you can ask, what Siri can record, and how answers stay private.",
     sections: [
@@ -653,12 +649,12 @@ export const guides: Guide[] = [
   },
   {
     slug: "privacy-lock",
+    topic: "Settings and privacy",
     title: "Use the privacy lock",
     description: "Require Face ID, Touch ID or your passcode, and choose what shows outside the app.",
     sections: [
       {
         id: "lock",
-        screens: ["privacy-lock", "privacy-lock-screen"],
         title: "Turn on the privacy lock",
         paragraphs: [
           "Set a device passcode in iOS or iPadOS Settings first. Without one, Require Unlock cannot protect RosterEase, even when the switch is on.",
@@ -701,6 +697,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "backup-and-restore",
+    topic: "Work records",
     title: "Keep a copy of your plan",
     description:
       "Save encrypted backups, keep your backup key, and understand what restoring replaces.",
@@ -752,7 +749,6 @@ export const guides: Guide[] = [
       },
       {
         id: "restore",
-        screens: ["backup-and-restore"],
         title: "Restore a backup",
         paragraphs: [
           "Restoring replaces RosterEase records and backed-up preferences on this device and updates Calendar Sync events. Save a backup of the current data first if you need it. Device-local privacy and automatic backup settings stay as they are.",
@@ -795,12 +791,12 @@ export const guides: Guide[] = [
   },
   {
     slug: "performance-reports",
+    topic: "Settings and privacy",
     title: "Local performance reports",
     description: "An optional summary of crashes and resource use that stays on your device until you share it.",
     sections: [
       {
         id: "off",
-        screens: ["performance-reports"],
         title: "Turn it on",
         paragraphs: [
           "RosterEase can keep a small summary from Apple’s MetricKit to help investigate crashes, hangs and resource use. It is off unless you turn it on. Declining changes nothing else, and nothing is uploaded automatically.",

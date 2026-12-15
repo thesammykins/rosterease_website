@@ -1,0 +1,10 @@
+---
+import { terms } from "../lib/regional-terms";
+
+// Opt in only the site's own words. App controls, quotations and policy copy stay verbatim.
+interface Props { text: string }
+---
+
+{Astro.props.text.split(/\b/).map((word) => Object.hasOwn(terms, word)
+  ? <span data-au={word} data-gb={terms[word].gb} data-us={terms[word].us}>{word}</span>
+  : word)}

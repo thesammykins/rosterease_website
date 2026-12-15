@@ -1,72 +1,36 @@
 ---
-import { getImage } from "astro:assets";
-import type { AppScreen } from "../lib/screenshots";
-import { placeholder } from "../lib/placeholder";
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
 interface Props {
-  screen: AppScreen;
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
   eager?: boolean;
-  draggable?: boolean;
-  sizes?: string;
-  widths?: number[];
 }
-const {
-  screen,
-  eager = false,
-  draggable = true,
-  sizes = "280px",
-  widths = [320, 480, 640],
-} = Astro.props;
-const light = await getImage({
-  src: screen.light ?? screen.dark,
-  width: 640,
-  widths,
-  format: "webp",
-  quality: 85,
-});
-const dark = await getImage({
-  src: screen.dark,
-  width: 640,
-  widths,
-  format: "webp",
-  quality: 85,
-});
-const fullLight = await getImage({
-  src: screen.light ?? screen.dark,
-  width: 1206,
-  format: "webp",
-  quality: 90,
-});
-const fullDark = await getImage({
-  src: screen.dark,
-  width: 1206,
-  format: "webp",
-  quality: 90,
-});
-const style = `--ph-light: ${await placeholder(screen.light ?? screen.dark)}; --ph-dark: ${await placeholder(screen.dark)}`;
+
+const { src, alt, sizes, eager } = Astro.props;
+const full = await getImage({ src, format: "webp", quality: 93 });
+const widths = [240, 360, 480, 640, 800, 960, 1200].filter((w) => w < src.width);
 ---
 
-<picture
-  data-app-screen
-  style={style}
-  data-full-light={fullLight.src}
-  data-full-dark={fullDark.src}
+<a
+  class="re-screenshot"
+  href={full.src}
+  data-screenshot
+  draggable="false"
+  aria-label={`Enlarge screenshot: ${alt}`}
+  aria-haspopup="dialog"
 >
-  <source
-    media="(prefers-color-scheme: dark)"
-    srcset={dark.srcSet.attribute}
+  <Image
+    class="re-device-frame"
+    src={src}
+    alt={alt}
     sizes={sizes}
-    data-dark-source
-  />
-  <img
-    draggable={draggable}
-    src={light.src}
-    srcset={light.srcSet.attribute}
-    sizes={sizes}
-    alt={screen.alt}
-    width={light.attributes.width}
-    height={light.attributes.height}
+    widths={[...widths, src.width]}
+    format="webp"
+    quality={93}
     loading={eager ? "eager" : "lazy"}
-    decoding="async"
-    fetchpriority={eager ? "high" : "auto"}
+    draggable="false"
   />
-</picture>
+</a>
