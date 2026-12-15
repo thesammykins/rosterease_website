@@ -125,7 +125,7 @@ check(
   "Hero phones must stay in place, not open the screenshot viewer",
 );
 
-const appStoreUrl = "https://apps.apple.com/us/app/rosterease/id6762237930";
+const appStoreUrl = "https://apps.apple.com/app/id6762237930";
 for (const page of pages) {
   const html = await readFile(page, "utf8");
   check(html.includes(`href="${appStoreUrl}"`), `${page}: missing App Store link`);

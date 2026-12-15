@@ -4,6 +4,7 @@ import DeviceFrame from "../components/DeviceFrame.astro";
 import { screens } from "../lib/screenshots";
 import { devices, type DeviceName } from "../lib/devices";
 import AppStoreBadge from "../components/AppStoreBadge.astro";
+import { APP_STORE_URL } from "../lib/rosterease";
 ---
 
 <RosterEaseLayout
@@ -40,6 +41,7 @@ import AppStoreBadge from "../components/AppStoreBadge.astro";
         </ul><a class="re-text-link" href="/help/getting-started/"
           >Set up your first workplace →</a
         >
+        <p><a class="re-text-link" href={`${APP_STORE_URL}?ppid=9fe53c81-aa8e-4d72-afe9-c969e0b4d848`}>Shifts on the App Store ↗</a></p>
       </div><div class="re-feature-visual">
         <DeviceFrame
           device="iphone17"
@@ -73,6 +75,7 @@ import AppStoreBadge from "../components/AppStoreBadge.astro";
         </p><a class="re-text-link" href="/help/getting-started/#field"
           >Set up your visits →</a
         >
+        <p><a class="re-text-link" href={`${APP_STORE_URL}?ppid=e4b71b49-55c0-46ff-8c39-1ce2734c5b24`}>Visits on the App Store ↗</a></p>
       </div><div class="re-device-row">
         {
           [
@@ -143,9 +146,9 @@ import AppStoreBadge from "../components/AppStoreBadge.astro";
         <p class="re-kicker">Around your day</p><h2>
           Check your next shift or visit.
         </h2><p>
-          Check Today on your phone, see more on iPad, or glance at a
-          widget, the Lock Screen or the Live Activity. With Plus, ask Siri for
-          your next shift or today's visits.
+          In 1.2, arrange widgets on Today to see what’s next. Try “Ask
+          RosterEase about my next shift”. One Siri answer a day is free.
+          With Plus, ask as often as you like and confirm changes by voice.
         </p><p>
           Leave times are a guide. If timing is tight, check your roster and
           the traffic.
@@ -157,11 +160,10 @@ import AppStoreBadge from "../components/AppStoreBadge.astro";
     <section class="re-feature-pair" id="privacy">
       <div>
         <p class="re-kicker">On-device processing</p><h2>
-          Import without<br />a cloud AI service.
+          Your device reads it first.
         </h2><p>
-          No RosterEase account is required. Import extraction and parsing run
-          on your device, without uploading roster or client contents to a cloud
-          AI service. The app does not use advertising or analytics.
+          No account, no ads. From 1.2, Smart Import can ask Apple’s Private
+          Cloud Compute for help. You decide each time.
         </p><p>
           Calendar sync is optional. Private shift notes are
           excluded from Calendar events unless you enable them. Maps receives
@@ -192,7 +194,7 @@ import AppStoreBadge from "../components/AppStoreBadge.astro";
           setup starts a free week of full Plus that doesn't renew.
         </p><p>
           Shift Plus adds more workplaces, worked times suggested from location,
-          pinned workplace notes and Siri answers. Visits Plus adds more clients
+          pinned workplace notes and unlimited Siri answers. Visits Plus adds more clients
           and includes Shift Plus. Each is monthly or annual; the App Store
           shows your local price.
         </p><a class="re-text-link" href="/terms/"

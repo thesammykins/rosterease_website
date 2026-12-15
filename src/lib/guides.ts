@@ -97,6 +97,7 @@ export const guides: Guide[] = [
           "Shifts: one workplace with your roster, Calendar, widgets, backups, notes and checking in and out by hand.",
           "Visits: five active clients with routes, visit progress, notes, Calendar, widgets and backups.",
           "Live Activities and the Siri shortcuts that open Today, Calendar and Import are free too, as are two successful AI import assists a day on each device.",
+          "From 1.2, one Siri answer a day is free. The four guided questions in Try Siri don’t count towards it.",
         ],
       },
       {
@@ -104,8 +105,8 @@ export const guides: Guide[] = [
         screens: ["plus-plans-sheet"],
         title: "What Plus adds",
         paragraphs: [
-          "Shift Plus adds more workplaces, worked times suggested from location, pinned workplace notes, Siri roster answers and actions, and more AI import assists.",
-          "Visits Plus adds more active clients, Siri visit answers and actions, and more AI import assists. It includes Shift Plus.",
+          "Shift Plus adds more workplaces, worked times suggested from location, pinned workplace notes, unlimited Siri roster answers, Siri actions and more AI import assists.",
+          "Visits Plus adds more active clients, unlimited Siri visit answers, Siri actions and more AI import assists. It includes Shift Plus.",
           "Each plan is monthly or annual, at the price the App Store shows. Subscriptions renew until you cancel them in your App Store account settings.",
         ],
       },
@@ -126,7 +127,7 @@ export const guides: Guide[] = [
         id: "ending",
         title: "If a subscription ends",
         paragraphs: [
-          "Everything you saved stays. Adding past the free limits and the automated extras stop: pinned notes read as ordinary notes, location monitoring stops and Siri roster answers stop.",
+          "Everything you saved stays. Free limits apply again. Pinned notes read as ordinary notes and location monitoring stops. From 1.2, you can still get one free Siri answer a day.",
         ],
       },
     ],
@@ -163,7 +164,8 @@ export const guides: Guide[] = [
         title: "Optional AI assist",
         paragraphs: [
           "If a source is hard to read, Smart Import can offer Assist on this device. It uses Apple’s on-device model on supported devices. Where it isn’t available, ordinary import still works.",
-          "An assist only proposes text. Compare it with the original and correct names, dates, times and rows before you analyse it.",
+          "From 1.2, if you need more help, you may see **Try Private Cloud Compute**. Check what’s listed and choose **Send** or **Cancel**. Smart Import asks each time. Apple’s daily limit applies even with Plus.",
+          "Compare the result with the original and correct names, dates, times and rows before saving. If your roster has dates without a year, check the Year row before importing.",
           "Free includes two successful assists a day on this device; failed or cancelled requests don’t count. Shift Plus and Visits Plus include more. Apple’s availability and usage limits still apply.",
         ],
       },
@@ -611,11 +613,12 @@ export const guides: Guide[] = [
         id: "answers",
         title: "Ask Siri about your roster",
         paragraphs: [
-          "Roster answers need Shift Plus or Visits Plus. Ask about today, tomorrow or a day this week, your next shift or visit, when you finish, or the next seven days. In Shortcuts, Read Roster Day accepts any date.",
+          "From 1.2, one answer a day is free. The four guided questions in Try Siri don’t count towards it. With Shift Plus or Visits Plus, ask as often as you like. In 1.1.1, answers need Plus.",
+          "Ask about your next shift or visit, when you finish or the next seven days. In 1.2, you can also ask about hours and breaks.",
         ],
         steps: [
           "Open **Settings > Siri & Shortcuts** and turn on **Allow Siri roster answers**.",
-          "Ask Siri, for example “When’s my next shift in RosterEase?”",
+          "In 1.2, try “Ask RosterEase about my next shift” or “Ask RosterEase for my hours”.",
         ],
         after: [
           "Answers come from what is saved in RosterEase, not changes your employer hasn’t added to the app.",
@@ -625,8 +628,8 @@ export const guides: Guide[] = [
         id: "actions",
         title: "Recording with Siri",
         paragraphs: [
-          "In Shifts, Siri can mark today’s shift worked or not working, check you in or out when Shift check-ins are on, and add a quick note. In Visits, it can check you in to your next visit or mark the visit you’re at complete.",
-          "Siri says what it will save and waits for you to confirm. You can undo from Today.",
+          "With Plus, Siri can mark today’s shift worked or not working, check you in or out when Shift check-ins are on, and add a quick note. In 1.2, try “RosterEase, mark my week done”. In Visits, Siri can check you in to your next visit or mark the visit you’re at complete.",
+          "Siri says what it will save and waits for you to confirm. In 1.2, you can undo attendance changes in Siri or from Today. Undo doesn’t remove a note.",
         ],
       },
       {
