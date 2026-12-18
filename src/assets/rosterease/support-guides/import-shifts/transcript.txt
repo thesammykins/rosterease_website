@@ -1,7 +1,7 @@
-From Workplaces, open the more menu and choose Import roster. This example starts with pasted shift text.
+In Workplaces, open the more menu and choose Import roster.
 
-Tap Analyze, then check the proposed workplace, dates and times against the original. These two shifts are on the same day, so don't mistake them for a repeating rotation.
+This example uses pasted text, so we tap Analyze roster. Files, photos and scans start reading on their own.
 
-Fix anything that's wrong before you apply the import. Applying adds the plan; opening the preview hasn't saved it yet.
+Check the proposed workplace, times and pattern against your original. Here the review asks us to confirm the sequence repeats.
 
-Read the result, then check the workplace and Calendar. Photos, files and scans start analysing after their text is extracted. If you edit pasted text, run Analyze again before using that result.
+When it's right, tap Import roster, then check the workplace and Calendar. If a roster is hard to read, Need help reading this can help, and may offer Apple's Private Cloud Compute. It asks first, every time.

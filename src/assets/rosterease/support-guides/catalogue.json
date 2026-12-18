@@ -5,12 +5,12 @@
     "mode": "shifts",
     "voice": "marin",
     "article": "getting-started",
-    "seconds": 50.1,
+    "seconds": 49.802,
     "files": {
-      "guide.mp4": "a4e5df08f6288931d67bae8f05d53a2b3015c738046248a93a0a6a30e483c811",
-      "captions.vtt": "224d0255bab71fa545d3a7e564ad4f3ad6e6bc5a2ec9e9999480165a52967a72",
-      "poster.png": "95e0d08d77eff13870c7649b1c96e5943a7807ab32243b45f5b1e2c22d6f86fe",
-      "transcript.txt": "1895cd76dafdae4c9d9b312a6c337c10eeb2f2704843514e8605186d54ed116e"
+      "guide.mp4": "67ef6c72749c1658ce01f795fcce0e5cf7e2425359a8bb72844882924cb00595",
+      "captions.vtt": "dbb9af34ed5225bb78d23cecf24290bb512ff4f1b9b2d7d7c1b9151d3371161d",
+      "poster.png": "8c37e924aec17b037ab7d03b2e73935e8142fdac02eb3d9f4c5a83c9561ded07",
+      "transcript.txt": "a0371e335043003680a62c2277eb88b9ab25901e3d23ead54a332a3fcfe9a72e"
     }
   },
   {
@@ -19,12 +19,54 @@
     "mode": "visits",
     "voice": "cedar",
     "article": "getting-started",
-    "seconds": 51.667,
+    "seconds": 44.4,
     "files": {
-      "guide.mp4": "5ee09255810a6a025d90c4fcf01d7b7d4401874c32f0b579a823f4cfcd3f7501",
-      "captions.vtt": "864d02ced536a3d2265a04011c812e7d7a2b5e7b29c4baea53819898659bb37c",
-      "poster.png": "1db95355970eee9f0fda8c835ebb945f0aaf9e9fb993aacf50b4ae0cfbac49f4",
-      "transcript.txt": "babc618006dfd7124607a0c10155c2dcfaafd84762832207a6b6de8ce019100f"
+      "guide.mp4": "40c06dbeb8fa6a339fb4055f9a3a1ad3a1a6af80085878ced96d11fa0eb03f5f",
+      "captions.vtt": "008b3501feb366f6928e17065c2571dbf5f0e39a5cd288da2975781af8d48cf4",
+      "poster.png": "c8f5626af24aeadf74e5d3a09142e5c39e2e26c119d690e14652faf8475dd8da",
+      "transcript.txt": "6b3e1bf81afd1899a157d76f55ff4a4919bfedd499494d0c170ffb01316a465f"
+    }
+  },
+  {
+    "id": "today",
+    "title": "Arrange Today",
+    "mode": "shifts",
+    "voice": "marin",
+    "article": "today",
+    "seconds": 35.6,
+    "files": {
+      "guide.mp4": "aaf79cba958421ec858a51d412cde99db6d12c41c5addbf4772b2232f5e6100b",
+      "captions.vtt": "3d76f1d3595fca432a75a5bd3701d20591bcbe9d71b20fca11bf713199dc1902",
+      "poster.png": "aa7d21948b8a59faec1c19c0fe44fccc7cdccebfb4236318342d9d146015409f",
+      "transcript.txt": "ab8eb3af62fc27fc64a8292140c5f13431a2a7a377f983eee8b7ff85d21eb33a"
+    }
+  },
+  {
+    "id": "mood",
+    "title": "Choose a mood",
+    "mode": "shifts",
+    "voice": "cedar",
+    "article": "today",
+    "seconds": 30.967,
+    "files": {
+      "guide.mp4": "099f1d7aad25ebe045c5f064f6547ac01b617f11668460a1eafba49d4f39661c",
+      "captions.vtt": "c386704463892c1e376678b7baba4688baca5972f586549b6bba378534756c88",
+      "poster.png": "ff8f06ab6b5651b68b12090571441c6258fb546ca4220e9f25a36cd932f55480",
+      "transcript.txt": "4c050566869cd8b2c2a429257f295744078473c0bec0ad7a829633967934d83d"
+    }
+  },
+  {
+    "id": "week-done",
+    "title": "Mark a week done",
+    "mode": "shifts",
+    "voice": "marin",
+    "article": "today",
+    "seconds": 26.206,
+    "files": {
+      "guide.mp4": "0a8b87eec3d8d3c53cf8396d2e665548135cd874f737ffcf11930fc7449bd2ce",
+      "captions.vtt": "6bb315ff71434216d392106136f473cfa696507aa14438f88abe436b13e5d338",
+      "poster.png": "52107bf299b8514e43b99509ea83c37eafd0fa4d1fbd7ec879bb91683d06c24a",
+      "transcript.txt": "c9d287eb6c4da56f84589f656589a798855617d556d2c74cecda0495b3355901"
     }
   },
   {
@@ -33,12 +75,12 @@
     "mode": "shifts",
     "voice": "cedar",
     "article": "plus-plans",
-    "seconds": 44.6,
+    "seconds": 35.7,
     "files": {
-      "guide.mp4": "de10bfb922e6ed10d976be39b7fc64d6d3a2e5a75826677c0c269da09481fd03",
-      "captions.vtt": "ece11ba6ea7ef1a2961d3e3df8859de3456adcbf559bde11ec7aadd65622e12b",
-      "poster.png": "cbddb99d044afba221804aebf1daad0e9ee6caa9ae745b1db03af5dee83bc317",
-      "transcript.txt": "ef18818a8fb4749cafd9bd596ff283574f1cd8a0fc0d672765c02ce7e208f7f2"
+      "guide.mp4": "5093ae2d6cfa447e8a08c80fe93bb9e6f97582e3989dad900b17747de33cc583",
+      "captions.vtt": "701597a73aa8053499264c306c5288a7a11a87e7c16d8b413899900192fb0e09",
+      "poster.png": "05e88d3b1a2a2844bb6892595608887cde5c3c74ab6f514a18f0f5ddf442b5bd",
+      "transcript.txt": "e685087a03848e8ec176027d946bfe4747057a601ab4763e770a23a5c13873b3"
     }
   },
   {
@@ -47,12 +89,12 @@
     "mode": "shifts",
     "voice": "marin",
     "article": "smart-import",
-    "seconds": 45.167,
+    "seconds": 39.333,
     "files": {
-      "guide.mp4": "6eb9e463bfe874d2a0f65f1c597196830645051c2702546caae086913ff0a917",
-      "captions.vtt": "4421a7f89c08072fa662407ee68497244de2d2ba123daac3a7d85f89de0ff970",
-      "poster.png": "df47125ac1d0709e962f98a22a891c9e01914886adb9171ad0d988a20a2ba0e5",
-      "transcript.txt": "03cd14c6e32b268938a7281fd65e9a9d420cafd15b055f96b2e99d890c56c8a1"
+      "guide.mp4": "26a55bffc5f0f0e51ed091560283b95749ba6828fc2b8d8c8cc04ce9f63c441b",
+      "captions.vtt": "f927e9e9ea815018fa1632d05fac4462044a8d44a0d53ed6a5e56486e60988fa",
+      "poster.png": "ce1e1cd523de826e41e0256154de089b41078a9de276a3857919b1cf4eda747f",
+      "transcript.txt": "5a8e79c1df718659c3b1e011fd93ad0a2f19ba66388487c6d34fb703fb1de6a8"
     }
   },
   {
@@ -61,12 +103,12 @@
     "mode": "visits",
     "voice": "cedar",
     "article": "smart-import",
-    "seconds": 42.9,
+    "seconds": 27.298,
     "files": {
-      "guide.mp4": "42986b9a0bead22f3738ac9f010a348f52f62aec350d2f6a4e14db4d707a9be9",
-      "captions.vtt": "040e06600328972ad3dee6eea935cfea1b3b5768aa4a64e88a8ce5848ea3ea6f",
-      "poster.png": "bf06d98b3edb48441e1a41b3931ae51f44408b1d6162e9dc00cf131e537e03ae",
-      "transcript.txt": "5e8f924dbaf1b2b2b9d6f6e77fb8327dddb388e31f606697f5361d84bf40a0c0"
+      "guide.mp4": "98f493cb751308da09d6ddaaf0acc6fae9d4062384ad2bb98a736eacadcb3954",
+      "captions.vtt": "ac8f9b157ce3102c59dca61f0ce64881caba5141796924aa750b748fdd9cca32",
+      "poster.png": "1c9b3f1901f655dc45576d773a98f71eb9fed31524685bd4dcd66d7bec2cd782",
+      "transcript.txt": "3ae9e78b2758026a044dad045474ecd2f176e7a8e63f165c8d861a5df3a5f568"
     }
   },
   {
@@ -75,12 +117,12 @@
     "mode": "shifts",
     "voice": "marin",
     "article": "shift-changes",
-    "seconds": 38.734,
+    "seconds": 32.702,
     "files": {
-      "guide.mp4": "1dd75cfc69cab93d7b84b3aa19439cf685186c131aa4b1b6a6c99decfbb5a789",
-      "captions.vtt": "bcb0ba8d0c4bfc5e907ca7cace8f2fe8bee95734fe5e1bf2ddcac9c99b148fda",
-      "poster.png": "9605efa6c02db1fca3789f6828c8fb30b2a61519ac6e87e11d532cca4201ee8d",
-      "transcript.txt": "c2575c627517639decd1bd67aa64702873eea7f1d505dedf03c67e20247aae42"
+      "guide.mp4": "03b282252daae44bea71bf3e8044e035e822a677c481202b651b669467cf7a9f",
+      "captions.vtt": "049659b5f575130fdedb1631ead3700aff081805a61abe1135168ee23eabbd35",
+      "poster.png": "9b0b5d778fe8917ce5205d8a4a976f92af6eb7241d9a8f9e2efbc9ab2265c627",
+      "transcript.txt": "5d7c24812b60308dc9892d2931d48b430bb5c25a04f66633382fde653f5a9130"
     }
   },
   {
@@ -89,12 +131,12 @@
     "mode": "shifts",
     "voice": "cedar",
     "article": "recording-an-absence",
-    "seconds": 40.0,
+    "seconds": 34.767,
     "files": {
-      "guide.mp4": "6e82d2eb84c31dadb218f1d73327f6fb60464c56774945e8977ab048e8ef53f5",
-      "captions.vtt": "5aef90f944deffcc24ad4cfe676a73967e6ab95e7a257f1cf8bf529b8ded1fe2",
-      "poster.png": "6ce7311ddcf8f1e884b1586ee356517973d61894054548b052ea843331f290fc",
-      "transcript.txt": "aeccc49765303e4a26e69197d97fd299f0a489d39554a9d677d432f959652a07"
+      "guide.mp4": "d3b3ba57917b0b04b15b7bb5feab1d83f742fa72f4401514c395cf866cae7289",
+      "captions.vtt": "21aa12e740b65b90a4e9aa8ee436e7c7c0fd5567a914ef6e92b536a63e2938ad",
+      "poster.png": "dd9a0c6827b4174e065f98bbe6623190b518f422175b3b4a0493d426a3a76bcf",
+      "transcript.txt": "90ba0ec2bf7c48112405f3fb0a2eff6b23940fe4df6fa3f805c83fb7f9da9c5d"
     }
   },
   {
@@ -103,12 +145,12 @@
     "mode": "shifts",
     "voice": "cedar",
     "article": "notes-and-check-ins",
-    "seconds": 40.067,
+    "seconds": 22.849,
     "files": {
-      "guide.mp4": "a390d166bf42bc3bf071a6d567521e419cb74b8e68e525d606d3f25fff68cd62",
-      "captions.vtt": "147ec8c996b2167ae100ef2b0eeee306d385e6d42090fd9ebd6d1b8ed53d1c23",
-      "poster.png": "209cee4f1516437ce7f7859e560b3e7a2ebb070dc7ef94c667d910f80616521a",
-      "transcript.txt": "5c3625b3a419007c5a7d08f7f4a39a2a60da738cd37c67201220c67900479dec"
+      "guide.mp4": "0e92b7ee651715ff9dc259fdee01c706c77ad4281100cbe526122fe5cc525871",
+      "captions.vtt": "d117d697655bd6639d9b3bec77a0f13b5dc9de4848a0f6a1f390d7b402ac9e9a",
+      "poster.png": "4b6a0ef9028e915222e82c3b2755876318dad201bb990a5cc86eda977a96e579",
+      "transcript.txt": "cc30e9bdd50f59e768b1a4093e4d8473518520703625cdfe754f8aa269a57444"
     }
   },
   {
@@ -117,12 +159,12 @@
     "mode": "visits",
     "voice": "marin",
     "article": "notes-and-check-ins",
-    "seconds": 32.0,
+    "seconds": 20.843,
     "files": {
-      "guide.mp4": "2dbbadf06ce9170979fa2c5ad12072432c33029f4f37378a25982ff69a8957f2",
-      "captions.vtt": "39361dc4b23c3adac16ad585a2d97c4e1d6b99e58c35d0f63792ff31570a6e9b",
-      "poster.png": "fa5b462a0942025ddc58d64da964973e99cf9eaecbb851d8c15996ee5c06d99d",
-      "transcript.txt": "fe5d7f5cbf71728651e1c0aac41812b34b46bb8f3bfac062c5272d743feb9398"
+      "guide.mp4": "1ef1c8b9e0158c1c8f1f1deb5b03e04fe9cf88f14c4d0621370f1c19ee4f69e2",
+      "captions.vtt": "a977622beabf4733f43a2cdfe4c5c455e584bbc0a038247b50f2e15462e1c2fc",
+      "poster.png": "ebf9d1be255a22753b8e71fa7366880b577c6402037e0f21c48a4e1dc1df040b",
+      "transcript.txt": "16393a52529c72c6d4972a0c1db3959db8bc767716436bb35f5558019fcd7a3e"
     }
   },
   {
@@ -131,12 +173,12 @@
     "mode": "visits",
     "voice": "cedar",
     "article": "notes-and-check-ins",
-    "seconds": 42.7,
+    "seconds": 38.567,
     "files": {
-      "guide.mp4": "00aa2d21cdcaaca949e3fcf49c2cf2300ada46122b6652a6fe6125a371d92194",
-      "captions.vtt": "b34a32e5d65c9828017ee8047c53af1bda3aefabe893d17927a9fd9f49bd8ac5",
-      "poster.png": "c8183ef8a89fda9beccd8bbdd856a276c307c91d1b3f1fc496771e22b6f47515",
-      "transcript.txt": "c6fc76b373d38217de08067585849e036f67aee51619eecb6cd41bbed9323740"
+      "guide.mp4": "d60d44964108da39b089400365108019e9dea621e8e3aaa915bb9cbd6556ffa0",
+      "captions.vtt": "0e2deeee73a6af9fdb96a364f34a284f31dab564e391805a08a8408aa7b21815",
+      "poster.png": "d600c59ffc95d43788ebe85e3dcef92ab408f3d196ac693c4030e3a871401354",
+      "transcript.txt": "fcef959bb44007202fd35a9fa37e420f6147a3277d9b822c2eafcaba4cd8483c"
     }
   },
   {
@@ -145,12 +187,12 @@
     "mode": "visits",
     "voice": "cedar",
     "article": "how-your-records-work",
-    "seconds": 33.767,
+    "seconds": 35.733,
     "files": {
-      "guide.mp4": "e6fff7ca35f28a6bab4f15f4de744b3e6957ecd7d477434e3fbe4ba76348e26c",
-      "captions.vtt": "1917782e7ffd7bd8b7d9d4b30d354ac517f238193a4eb87a178c4821f87c4796",
-      "poster.png": "340cc9a8da63ab43aaa9b23972b2caa4a2526b6867b55a542c8256808bcc3f07",
-      "transcript.txt": "d55e3380437cc27faf114f4f9295ceaf5df43240547b90e5823ec4bc242aec44"
+      "guide.mp4": "cb214923b4354bb63b122075a57fd640f373f911ee02da65cb6b3d3688d02ff5",
+      "captions.vtt": "483ef8b664b877cf6665bdeed3d3ad5a85bcf79d916a37295382d66689d03666",
+      "poster.png": "7a776c8733b596bcde43e9fb0b4917c4994d3ace3b7b52f1ec8a25ef72b89f04",
+      "transcript.txt": "2c499e17f8f6fb856d044612dd7cf9fdd8871e42917c685de901ecca4724548a"
     }
   },
   {
@@ -159,12 +201,12 @@
     "mode": "shifts",
     "voice": "marin",
     "article": "location-review",
-    "seconds": 37.767,
+    "seconds": 35.167,
     "files": {
-      "guide.mp4": "a06e0bbbe7725fce3d4e6621b41bf6ce0c50a1c19991362a6998656f33a00fef",
-      "captions.vtt": "686c98f1787f40b0c082c40a1766e8e46bff077c633365802bdec7edb0f83505",
-      "poster.png": "5c9c5f7f342b5aa6aa5497544f62eac8b1591d3d746aa206f8e9b4307dc8d256",
-      "transcript.txt": "54683b28f1e3284116e5206c51d80e92fd6c8d90ad8061d977a6baa24cde5e20"
+      "guide.mp4": "b20e232e651e16ee2ecc8d1bf58426ad7243f76a9059ef03f472240e0e0ac324",
+      "captions.vtt": "0daf96a474226b9da4815d6d93484be09cb9ad5da70bcf807cdaff63bf283e68",
+      "poster.png": "3917d8b9bbb1f7abbf74898b5078150e6cf785fb5e61d89f54d4f20c72213ddc",
+      "transcript.txt": "cf0316c342aecac159fdf771ab416cf7adace4e06cdda2e910fbb20faf7e5bb4"
     }
   },
   {
@@ -173,12 +215,12 @@
     "mode": "visits",
     "voice": "marin",
     "article": "visit-routes",
-    "seconds": 39.2,
+    "seconds": 31.967,
     "files": {
-      "guide.mp4": "78dacf631e81114c64f76b50ca7e3c08d370d69e3643b6f98c41f2c208a1955c",
-      "captions.vtt": "412edfb1fd85fc5c427543f862dacdca1f72a97f137b0f82f0671f366e964f17",
-      "poster.png": "ee64ec76800448e96c8e7780035f4f621c0d3609350cb3a1fef2f32620ec61b7",
-      "transcript.txt": "72e6ea204f11bfb7ca23ee14b290b2a78b1b8af587507c0d07848bf48d60e5c8"
+      "guide.mp4": "693ae26dfb3f178454fe1b378875abd858762473692aa669781497d6bfabc558",
+      "captions.vtt": "aefd22d92a87d6a4db565f97c311ab27fcb90562c8795c9c23de62fa25c200d7",
+      "poster.png": "2c7dcc6ff72f9b705b95770d4e7c0dc5b4cff3aafa3f0e4c206f4222dc758178",
+      "transcript.txt": "3e875e1a0e567a087e6ce29a4fc4890f074262427607e21c08f4085224272988"
     }
   },
   {
@@ -187,12 +229,12 @@
     "mode": "shifts",
     "voice": "cedar",
     "article": "travel-time",
-    "seconds": 35.6,
+    "seconds": 30.006,
     "files": {
-      "guide.mp4": "0d1967ecbd876527a27a382e2e3cecd11aab205c9f9a7af7d89d3c977e1f5810",
-      "captions.vtt": "c4c69eb1c93fed9c06e420d96f0efb8fcad08d324dd98ed9d0408522d8c44fa1",
-      "poster.png": "980268a3dd9926990e49c163e0e643d61cee7fa3538b776a433211a8bd9cbc57",
-      "transcript.txt": "4cdeea663ff7d5683048d1bcb43da3ab4b98eeb4fb3d8ad32b90150e1fb39065"
+      "guide.mp4": "699137ba26248cf4668ded1b0d7c160485680cc04a03c679779987b703a4c90e",
+      "captions.vtt": "e6596ac237f0ac4416449b8ea6da6b99bd9d89bc1542b3c43e86b973691c0398",
+      "poster.png": "44fd308ed9c4cf312796584053e0d5136380c9608f8dd6c560e26dce488e5236",
+      "transcript.txt": "f3d133dfa63cf862b76da414c38427f101f9b96dfe5c30e6140f34a195b38c71"
     }
   },
   {
@@ -201,12 +243,12 @@
     "mode": "shifts",
     "voice": "marin",
     "article": "calendar-and-privacy",
-    "seconds": 42.234,
+    "seconds": 29.7,
     "files": {
-      "guide.mp4": "2e9a4a0c7091a17c14f003cd6d214790223810e5da28647701e2264e0155cb9f",
-      "captions.vtt": "fcff623ce64e458df58977e3f0b8941fcdfc838670c5fc33ddf1d52328dedd69",
-      "poster.png": "54255c975001cd9d3fb26bf379e2c42495efd4f0b394f3263d0e00c311cfba0f",
-      "transcript.txt": "bc99139673f2a698d49970aca3847c6348b4e32cad25eab33e1202d534db4ac6"
+      "guide.mp4": "0baf2d373dd47596da49b11dbd0315c664f00863db29627a77bb3b20fcccfdf2",
+      "captions.vtt": "d22049c0683b739665723e91b812345ee669e1671624a41e215e61911f107503",
+      "poster.png": "3e9aa3e83d3ef375c0517ec455a18ed14b8e3c41e8c00bd247253843da1f7a89",
+      "transcript.txt": "49412b1d4823f48c98fb14f3ee278dfe56b50685c0943b0b400ee306e2c33266"
     }
   },
   {
@@ -215,12 +257,12 @@
     "mode": "shifts",
     "voice": "cedar",
     "article": "live-activities",
-    "seconds": 32.5,
+    "seconds": 28.9,
     "files": {
-      "guide.mp4": "bc9cc5ab6a7370ea8452e2c57e1a2aab36d1e48150d7bee867e1706e5ebeb406",
-      "captions.vtt": "a8e40bb9056485e29d676d6bc191f6143769303d66152a7308811c08107cb9f6",
-      "poster.png": "13044bd08d20503921ca9c143fbe6f391d0ece3c05e6c66fe002b9e41e7f152a",
-      "transcript.txt": "d977fe85868592123c92e68d0ba2bfa70228cce890f2dc3617a4b98bf690e6e4"
+      "guide.mp4": "b4f87e4e3ad749b73ee374f83d046ea75ff06077aa303784e6cf3f87a5c1c914",
+      "captions.vtt": "e8480ed07f4df09ea7895d9f5c19c024af0fc763b69b114456cdc562581fc818",
+      "poster.png": "0ca01efe94b6a73081e26009c531c1bedc9dfc165bccd6e39682051034c096d5",
+      "transcript.txt": "7f1f30ab2fe740804af0751c538d3f799275e139702787081303faf2acb42c94"
     }
   },
   {
@@ -229,12 +271,12 @@
     "mode": "visits",
     "voice": "marin",
     "article": "siri",
-    "seconds": 36.967,
+    "seconds": 46.221,
     "files": {
-      "guide.mp4": "60f9aa7169799671dbb5694a4d8101284c17fe005e9fd3d1055693cf8b387119",
-      "captions.vtt": "52a3aed7c344a1587132b6302d328124d30014c25f31351497791d65a9bb4637",
-      "poster.png": "17c360961b988b99ca5b8ded34548988bd3c7dfe42cc82c839fe2418a4f4c153",
-      "transcript.txt": "caa3e64a0d19f603f50e1db7cd0c2bb25d0eb2d3f07b42f577e7c169d68b89de"
+      "guide.mp4": "3ad2be315d268c1ce2a5b7688dc4f3551ab32bc8e6933589189a729e7643a777",
+      "captions.vtt": "282365836036baf460b5df469ecf43c9839cf6b7413eb75c8e20fcb5205e53c7",
+      "poster.png": "656bdd164d36511c39c80a96ffb5226c1ed1dcce26cec29f2aeeda054d1bacb6",
+      "transcript.txt": "32f384437cac8272186814a30667233a0d012e23c5263473cc08ba1fbcc1b337"
     }
   },
   {
@@ -243,12 +285,12 @@
     "mode": "visits",
     "voice": "cedar",
     "article": "privacy-lock",
-    "seconds": 39.067,
+    "seconds": 38.933,
     "files": {
-      "guide.mp4": "bf2824272053b4ccc07f5c82249d94be11d31ed3e753556e6609952025917a95",
-      "captions.vtt": "4414735a5ed5d99b4e1a7872f0f49d8c18af04ee99cf57789655d86153814d92",
-      "poster.png": "e0d88e4b8a516b4afc2508f77407668c43f7098143670ba69a5d772b5a33c184",
-      "transcript.txt": "b7560888e0efea0b2861c745f5192390fa89fd353272bd7f02929a2f91647d08"
+      "guide.mp4": "685020eddb5042017807cc4838ef316d540e35e4f65647f7fc555174d2b25967",
+      "captions.vtt": "bfb9b38d165eee6b50ae199eaff324716be341b4fe2d47bdecc32e014c0d7498",
+      "poster.png": "8fb0481c08ae16de35bbf6d66cfd521b1d050503ed1ae3b8e03f4a0f5376381c",
+      "transcript.txt": "2d7426e4b3f58fd1670531aa54cd77a32b1cd61fbf862d6e916783da32232024"
     }
   },
   {
@@ -257,12 +299,12 @@
     "mode": "shifts",
     "voice": "marin",
     "article": "backup-and-restore",
-    "seconds": 40.2,
+    "seconds": 31.534,
     "files": {
-      "guide.mp4": "9e6579aad900d595b6b4e9f11f746b4757353d9c1efae8659e7951efaecd5f93",
-      "captions.vtt": "8f92380111c687fad14e0b8c84481031c1af8837a69815ef1618a04f19fc7d9a",
-      "poster.png": "cbba0cb8e3328ef446d20d273a68bfeb429988f03b73893729ee41bc80e45eea",
-      "transcript.txt": "33e7c2f32ef92bf2cb7fe3279f868eaa7113a4af366d0bf20de44e0f424acdb1"
+      "guide.mp4": "4e00dbb8d5d36033d8e1ab4e2dfe26340e42141bb6ec0611e1a8d96cd2f026ab",
+      "captions.vtt": "d588e1a9c6ca4a0c132944c12f4bce861b5712f27fe06568f86befd1441e0653",
+      "poster.png": "8c1432c57cb237d3fc0e5a28f67b843c7f326403b3d1cdabe46e4eda798ec0c4",
+      "transcript.txt": "197c72e2d7b52179bc2240879c4d9de19e1d5093bfbd3348bf597b8855642594"
     }
   },
   {
@@ -271,12 +313,12 @@
     "mode": "shifts",
     "voice": "cedar",
     "article": "backup-and-restore",
-    "seconds": 39.6,
+    "seconds": 35.947,
     "files": {
-      "guide.mp4": "baa69277c318464419bff4ffaa0ae871b0ce7691cc0823799244df16c7d0ff06",
-      "captions.vtt": "4385b343d7e0a6332a8f3c750aec99e0d5a79b52ec787b2618b2a31922d81d32",
-      "poster.png": "c8c07e8dff62529b43249a7602e49a8444e2a5f4ec9ca622cadea4de7740edb5",
-      "transcript.txt": "5bd1ccf550560d3609b6b7654b502f23e75ea95ea25b047f93ba3b0c7a375f60"
+      "guide.mp4": "b1aadd1044e226bb2a0c53f401719e2c1727733bccd7a0b28d3d7d6710598f5f",
+      "captions.vtt": "10fbd0e258724814d61bd873b10357e409a8a38947956264228478de93a0d6c5",
+      "poster.png": "a0aa14e60a4bb71fe093ce96b2cda85a232099b75993bebc8b18fe83abb6c9ce",
+      "transcript.txt": "2452ae066d4ce35f3e6b48e5dfac99ffc5624e001e099ba010e8df95e8194cbd"
     }
   },
   {
@@ -285,12 +327,12 @@
     "mode": "shifts",
     "voice": "marin",
     "article": "performance-reports",
-    "seconds": 40.0,
+    "seconds": 37.743,
     "files": {
-      "guide.mp4": "4cbfebd4f0edc1fd556273ea250dff4fd12dfb9ff2c1fdf416554e4b32198be4",
-      "captions.vtt": "2b48ef208a9ad93ddee1d0b6aa53f0b52ef9d28f0e948eae8a57752ab7efa556",
-      "poster.png": "96077cd619efd3df0cabe907112aa591053109c0c89bcd48b715c4ac33798c64",
-      "transcript.txt": "1aa2aa90d24dbae5b78e76ebd1c55fbe17fdc149868f0a4f4a015d9bc29c4434"
+      "guide.mp4": "31ef32c8434fcfa7d2d47d78791545773f0f2691820b8a103f8a84a173570a2e",
+      "captions.vtt": "be091e2e912ba60bd94c57f6876883430b11be4d96bf8164978ee94c48bcc56e",
+      "poster.png": "a782b8de29ee78ddd64271d67d79b45256a96a55d904dbdfb35bfb43fc3bd13d",
+      "transcript.txt": "983afcb06ace2a28d76327a6bb0aade0b384e8719067fed308c090d3f559312d"
     }
   }
 ]

@@ -1,7 +1,7 @@
-If you want to check what RosterEase keeps, open Settings, then Privacy. Tap How Your Records Work.
+To check what RosterEase keeps, open Settings, then Privacy, and tap How Your Records Work.
 
-Your notes and visits stay on this phone unless you share them through another feature. Editing a saved note keeps the earlier version.
+Your clients, visits and notes stay on this phone unless you share them. Editing a saved note keeps the earlier version.
 
-A check-in records the device's time. It doesn't independently prove attendance, and a signature doesn't verify someone's identity.
+A check-in records the device's time. It doesn't prove attendance on its own. Backups are encrypted, so keep your backup key safe.
 
-Backups are encrypted, so keep your backup key somewhere safe. For the detail on photos, recordings and signatures, use the written guide below.
+Smart Import asks each time before sending text or pages to Apple's Private Cloud Compute. For photos, recordings and signatures, read the written guide.

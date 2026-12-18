@@ -1,36 +1,38 @@
 WEBVTT
 
-00:00:00.600 --> 00:00:03.506
-Restoring a backup replaces the records on
-this device.
+00:00:00.600 --> 00:00:02.869
+Restoring replaces the records on this
+device,
 
-00:00:04.656 --> 00:00:07.168
-Save a backup of what you have now before
-you start.
+00:00:02.869 --> 00:00:05.039
+so save a backup of what you have now
+first.
 
-00:00:08.468 --> 00:00:11.700
-In Settings, open Data Management, then
-Restore Backup.
+00:00:05.838 --> 00:00:07.904
+Then open Settings, then Data Management.
 
-00:00:12.550 --> 00:00:14.163
-Choose the backup file in Files.
+00:00:09.204 --> 00:00:11.093
+Tap Restore backup and choose the file.
 
-00:00:15.063 --> 00:00:18.721
-You'll need the key used to save it if this
-device doesn't already have that key.
+00:00:11.893 --> 00:00:15.803
+If you're asked for its backup key, you can
+type it in lower case or with spaces.
 
-00:00:19.971 --> 00:00:21.897
-Read the restore summary before confirming.
+00:00:17.103 --> 00:00:19.157
+Read what the backup contains before you
+confirm.
 
-00:00:22.997 --> 00:00:27.386
-Check that you've chosen the right file,
-because this isn't a way to merge two sets
-of records.
+00:00:19.957 --> 00:00:23.543
+Restoring replaces your data; it doesn't
+merge two sets of records.
 
-00:00:28.686 --> 00:00:32.588
-Confirm the restore when you're ready, then
-check Today and your saved records.
+00:00:24.843 --> 00:00:26.720
+Then check Today and your records.
 
-00:00:33.588 --> 00:00:37.837
-Device-only settings, including the privacy
-lock, need checking separately afterwards.
+00:00:27.520 --> 00:00:29.759
+Restored days aren't listed as roster
+changes.
+
+00:00:30.559 --> 00:00:33.786
+Device-only settings, like the privacy
+lock, stay as they were.

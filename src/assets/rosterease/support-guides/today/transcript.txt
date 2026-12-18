@@ -1,0 +1,7 @@
+You can arrange Today like your Home Screen. Open the menu on your card and tap Edit widgets.
+
+The widgets jiggle. Drag one to move it, drag its corner to resize it, or tap minus to remove it.
+
+Tap Add widget, pick one from the gallery, choose a size, then tap Add widget again.
+
+Tap Done when it looks right. Restore default layout is in the same menu if you change your mind. A card you arranged in 1.1 carries over into widgets.

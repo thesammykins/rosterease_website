@@ -1,9 +1,11 @@
-Choose Visits if your day takes you to clients' homes or sites. Start with your service area and where you'll leave from, then check your work days.
+Choose Visits if your day takes you to clients' homes or sites.
 
-Before adding client information, check the privacy requirements for your work. If the app asks you to review them, choose the answer that fits your work.
+Name your service area and where your route starts, then check your work days and travel buffer.
 
-Add a client with their name, address and usual visit length. Check their visit days. A visit needs to fall on both a client visit day and one of your work days.
+Add a client with their name and address, and check their visit days and visit length. A visit is planned only on a day that's both a client visit day and one of your work days.
 
-We'll add three clients here so there's a day to plan, not just one appointment. Check the client order and addresses in the review, then finish setup.
+We'll add a second client so there's a route to plan. Your first day shows them in order.
 
-Open Today and Calendar to check the plan. You can set your travel buffer in Settings, under Travel. The route follows client order; it isn't an optimised driving route.
+Choose how Calendar looks. You can change it later in Appearance.
+
+Read the review, then tap Finish setup. Routes follow your client order; they aren't an optimised drive. You can change your travel buffer later in Settings, under Travel.

@@ -1,38 +1,39 @@
 WEBVTT
 
-00:00:00.600 --> 00:00:04.358
-Before turning on the privacy lock, make
-sure your device has a passcode.
+00:00:00.600 --> 00:00:02.763
+Make sure your device has a passcode first.
 
-00:00:05.508 --> 00:00:09.315
-Open Settings, then Privacy, and turn on
-Require Unlock.
+00:00:03.563 --> 00:00:05.845
+Then open Settings, then Privacy.
 
-00:00:10.565 --> 00:00:14.552
+00:00:07.145 --> 00:00:08.719
+Turn on Require Unlock.
+
+00:00:09.519 --> 00:00:13.630
+Face ID, Touch ID or your passcode now
+opens RosterEase.
+
+00:00:14.930 --> 00:00:17.186
 Ask Again sets how long you can be away
-before the app asks you to authenticate.
+first.
 
-00:00:15.352 --> 00:00:16.304
-We'll keep five minutes here.
+00:00:17.986 --> 00:00:19.248
+We'll choose five minutes.
 
-00:00:17.604 --> 00:00:19.889
+00:00:20.548 --> 00:00:22.993
 The switches below control details outside
-the app.
+the app,
 
-00:00:20.739 --> 00:00:21.856
-Each is separate from the lock.
+00:00:22.993 --> 00:00:24.671
+and each is separate from the lock.
 
-00:00:22.856 --> 00:00:27.612
-Here we're hiding Live Activity details so
-they stay generic even after the phone is
-unlocked.
+00:00:25.471 --> 00:00:29.977
+Here we hide Live Activity details, so they
+stay generic even after you unlock.
 
-00:00:28.862 --> 00:00:32.495
+00:00:31.277 --> 00:00:34.642
 Notifications and Lock Screen widgets also
 depend on your iPhone settings.
 
-00:00:33.345 --> 00:00:34.759
-Check the written guide for those steps.
-
-00:00:35.559 --> 00:00:36.999
-These choices stay on this device.
+00:00:35.442 --> 00:00:36.966
+The written guide covers those steps.

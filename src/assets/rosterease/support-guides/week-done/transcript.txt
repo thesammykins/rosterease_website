@@ -1,0 +1,7 @@
+When a week's shifts are over, Today asks whether to mark them done. Tap Review shifts.
+
+Every shift that isn't marked yet is ticked. Untick one you didn't work.
+
+Tap Mark done. For the shift you unticked, choose a reason, then tap Save. It's recorded as not working.
+
+Today shows what it recorded and offers Undo for thirty seconds.

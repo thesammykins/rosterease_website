@@ -1,7 +1,9 @@
-Open Settings, then Siri and Shortcuts. With Plus, you can turn on Allow Siri roster answers here.
+Open Settings, then Siri and Shortcuts.
 
-The examples on this screen are a place to start. Siri reads the shifts or visits you've saved, so check the plan is up to date first.
+Turn on Allow Siri roster answers. RosterEase offers to try four guided questions, each free once a day. Tap Start, or Not now.
 
-For visits, client names stay off unless you choose to say them. Addresses, phone numbers and notes aren't shared with Siri.
+Without Plus, you get one free answer a day, and this card shows what's left. With Visits Plus, ask as often as you like.
 
-If you ask Siri to record an action, it waits for your confirmation before saving. You can undo from Today. Opening Today, Calendar or Import is free.
+Start with Ask RosterEase, for example, Ask RosterEase about my next visit. Client names stay off unless you turn on Say client names, and addresses, phone numbers and notes are never shared.
+
+With Plus, Siri can also mark a visit done. It asks before saving, and you can undo your last change for fifteen minutes.

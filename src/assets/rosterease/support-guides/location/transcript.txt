@@ -1,7 +1,7 @@
-With Shift Plus, location review can suggest worked times for you to check. It doesn't mark a shift worked by itself.
+With Shift Plus, location review can suggest worked times for you to check. Open Settings, then Privacy.
 
-Open Settings, then Privacy, and find Location Review. Turn it on, then check the access status underneath. Your workplace also needs the right map pin.
+Turn on Location Review, and allow location access when asked. Always lets it notice arrivals while the app is closed.
 
-Allow the location access the app asks for if you want it to notice arrivals and departures in the background.
+Each workplace needs a confirmed pin. Here one is confirmed, and one still needs a pin.
 
-This recording shows the setup, not a real journey. When a suggestion appears on Today, check the times before confirming it. If the suggestion is wrong, edit or dismiss it.
+This shows the setup, not a real journey. When a suggestion appears on Today, check the times before confirming. It never records a shift on its own.

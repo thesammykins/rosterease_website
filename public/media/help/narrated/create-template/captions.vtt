@@ -1,38 +1,33 @@
 WEBVTT
 
-00:00:00.600 --> 00:00:03.859
-For notes you write often, make a template
-with the fields you need.
+00:00:00.600 --> 00:00:02.894
+For notes you write often, make a template.
 
-00:00:04.709 --> 00:00:07.979
-Open Settings, then Notes, and Manage
-Templates.
+00:00:03.694 --> 00:00:07.407
+Open Settings, then Notes and Templates,
+and Manage templates.
 
-00:00:09.229 --> 00:00:11.350
+00:00:08.707 --> 00:00:10.673
 Tap Create template and give it a name.
 
-00:00:12.586 --> 00:00:14.079
+00:00:11.473 --> 00:00:12.826
 We'll call this one Home visit.
 
-00:00:14.929 --> 00:00:18.856
+00:00:14.224 --> 00:00:18.167
 Name the first field Visit summary and
-choose Long text as its format.
+choose Long text.
 
-00:00:20.056 --> 00:00:23.875
+00:00:21.207 --> 00:00:24.699
 Add another field for Follow-up needed,
-with Yes or no as its format.
+with Yes or no.
 
-00:00:27.775 --> 00:00:30.868
-You can make a field required if it must be
-filled in before saving a note.
+00:00:25.499 --> 00:00:28.294
+Turn on Required if a field must be filled
+in.
 
-00:00:32.242 --> 00:00:34.150
-Check the labels, then save the template.
+00:00:31.574 --> 00:00:32.492
+Save the template.
 
-00:00:35.410 --> 00:00:38.050
+00:00:33.292 --> 00:00:36.525
 When you write a note, choose Home visit
 from the template menu.
-
-00:00:38.900 --> 00:00:40.996
-Saving the template hasn't created a visit
-note yet.

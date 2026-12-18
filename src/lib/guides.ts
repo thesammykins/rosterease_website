@@ -94,8 +94,8 @@ export const guides: Guide[] = [
         paragraphs: [
           "Shifts: one workplace with your roster, Calendar, widgets, backups, notes and checking in and out by hand.",
           "Visits: five active clients with routes, visit progress, notes, Calendar, widgets and backups.",
-          "Live Activities and the Siri shortcuts that open Today, Calendar and Import are free too, as are two successful AI import assists a day on each device.",
-          "From 1.2, one Siri answer a day is free. The four guided questions in Try Siri don’t count towards it.",
+          "Live Activities and the **Open RosterEase** action in Shortcuts are free too, as are two successful AI import assists a day on each device.",
+          "One Siri answer a day is free. The four guided questions in **Try Siri** don’t count towards it.",
         ],
       },
       {
@@ -116,14 +116,14 @@ export const guides: Guide[] = [
         steps: [
           "Open **Settings > RosterEase Plus** to see when your trial ends.",
           "To keep Plus, tap **See Plus Plans**, choose annual or monthly, and tap **Subscribe**.",
-          "Tap **Restore purchases** to bring back a subscription you already have.",
+          "Tap **Restore Purchases** to bring back a subscription you already have.",
         ],
       },
       {
         id: "ending",
         title: "If a subscription ends",
         paragraphs: [
-          "Everything you saved stays. Free limits apply again. Pinned notes read as ordinary notes and location monitoring stops. From 1.2, you can still get one free Siri answer a day.",
+          "Everything you saved stays. Free limits apply again. Pinned notes read as ordinary notes and location monitoring stops. You can still get one free Siri answer a day.",
         ],
       },
     ],
@@ -142,7 +142,7 @@ export const guides: Guide[] = [
           "Smart Import turns a roster or client list into a plan you check before anything is added.",
         ],
         steps: [
-          "In Shifts, open **Workplaces**, tap the **…** menu, then **Import roster**. In Visits, use **Import clients** in **Clients**.",
+          "In Shifts, open the **Workplace** tab, tap **More actions** (**…**), then **Import roster**. In Visits, open **Clients**, tap **More actions**, then **Import clients**.",
           "Choose **Paste text**, **File or PDF**, **Photo** or **Scan document** and add your roster or client list. Files, photos and scans are analysed automatically after their text is extracted.",
           "For pasted or edited text, tap **Analyze roster** or **Analyze visits**; if a review is already shown, use **Re-analyze roster** or **Re-analyze visits**.",
           "Check the review below, then tap **Import roster** or **Import clients**.",
@@ -160,10 +160,10 @@ export const guides: Guide[] = [
         id: "assist",
         title: "Optional AI assist",
         paragraphs: [
-          "If a source is hard to read, Smart Import can offer Assist on this device. It uses Apple’s on-device model on supported devices. Where it isn’t available, ordinary import still works.",
-          "From 1.2, if you need more help, you may see **Try Private Cloud Compute**. Check what’s listed and choose **Send** or **Cancel**. Smart Import asks each time. Apple’s daily limit applies even with Plus.",
-          "Compare the result with the original and correct names, dates, times and rows before saving. If your roster has dates without a year, check the Year row before importing.",
-          "Free includes two successful assists a day on this device; failed or cancelled requests don’t count. Shift Plus and Visits Plus include more. Apple’s availability and usage limits still apply.",
+          "If a source is hard to read, Smart Import shows **Need help reading this?** The first assist uses Apple’s on-device model on supported devices. Where it isn’t available, ordinary import still works.",
+          "If you need more help, you may see **Try Private Cloud Compute…**. **Send to Private Cloud Compute?** lists what will be sent; choose **Send** or **Cancel**. Smart Import asks each time. Apple’s daily limit applies even with Plus.",
+          "Compare the result with the original and correct names, dates, times and rows before saving. If your roster has dates without a year, check the **Year** row before importing. It suggests the start year, including for a roster that runs across New Year.",
+          "Free includes two successful assists a day on this device. One import uses one assist, and failed or cancelled requests don’t count. Shift Plus and Visits Plus include more. Apple’s availability and usage limits still apply.",
         ],
       },
       {
@@ -200,6 +200,61 @@ export const guides: Guide[] = [
     ],
   },
   {
+    slug: "today",
+    topic: "Shifts and visits",
+    title: "Arrange Today",
+    description: "Rearrange Today’s widgets, choose a mood for your day and mark a week done.",
+    sections: [
+      {
+        id: "widgets",
+        title: "Arrange your widgets",
+        paragraphs: [
+          "Today is made of widgets you can move, resize and remove, like your Home Screen.",
+        ],
+        steps: [
+          "On **Today**, open the **…** menu on your card and tap **Edit widgets**.",
+          "Drag a widget to move it, drag its corner to resize it, or tap **−** to remove it.",
+          "To add one, tap **Add widget**, choose it from the gallery, pick **Small**, **Medium** or **Large**, then tap **Add widget**.",
+          "Tap **Done**.",
+        ],
+        after: [
+          "Shifts offers **Times**, **Place**, **Next shift**, **This week** and **Notes**. Visits offers **Visit times**, **Directions**, **Route**, **Next visit** and **Client notes**.",
+          "To start again, choose **Restore default layout** from the same menu. A card you arranged in 1.1 carries over as widgets the first time you open 1.2.",
+        ],
+      },
+      {
+        id: "mood",
+        title: "Choose a mood",
+        paragraphs: [
+          "A mood colours Today’s header and the light behind it through your day.",
+        ],
+        steps: [
+          "Open **Settings > Appearance**.",
+          "Under **Today Mood**, choose one of ten moods: RosterEase, Daybreak, Harbour, Meadow, Dusk, Paper, Banksia, Alpine, Ember or Wisteria.",
+          "To change a colour, choose it for a moment: **Morning**, **Time to leave**, **At work**, **Done** or **Next morning**.",
+        ],
+        after: [
+          "With Reduce Motion on, the light stays still. Your mood and widget layout stay on this device and aren’t part of a backup.",
+        ],
+      },
+      {
+        id: "week-done",
+        title: "Mark a week done",
+        paragraphs: [
+          "When a week’s shifts are over and some aren’t marked, Today asks “Mark the week done?”, or “Last week isn’t done” the week after.",
+        ],
+        steps: [
+          "Tap **Review shifts**. Every shift that isn’t marked yet is ticked.",
+          "Untick any shift you didn’t work, then tap the button that counts your ticked shifts, such as **Mark 4 Done**.",
+          "For each unticked shift, choose a reason at **Didn’t work …?** and tap **Save**.",
+        ],
+        after: [
+          "Ticked shifts are recorded as worked and unticked ones as not working. Today offers **Undo** for 30 seconds.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "shift-changes",
     topic: "Shifts and visits",
     title: "Change a shift or your rotation",
@@ -209,7 +264,7 @@ export const guides: Guide[] = [
         id: "one-day",
         title: "Change one day",
         paragraphs: [
-          "A one-off change affects only that day and leaves your rotation intact. To change future weeks, edit the rotation in **Workplaces** instead. **Settings > Workplaces > Manage workplaces** opens the same tab.",
+          "A one-off change affects only that day and leaves your rotation intact. To change future weeks, edit the rotation in the **Workplace** tab instead. **Settings > Workplaces > Manage workplaces** opens the same tab.",
         ],
         steps: [
           "Open **Calendar** and tap the date.",
@@ -234,14 +289,14 @@ export const guides: Guide[] = [
         id: "rest",
         title: "Short rest warnings",
         paragraphs: [
-          "When you change or add a shift, RosterEase tells you if it overlaps another shift or leaves less than 10 hours of rest before or after it. Today shows “Short rest · under 10 h”. These are notes only; you can still save.",
+          "When you change or add a shift, the editor tells you if it overlaps another shift or leaves less than 10 hours of rest, such as “Only 8 h rest before Night”. A short rest is a note only; you can still save. An overlap with another shift at the same workplace blocks **Save** when you add a shift, or when the day already has more than one, until you change the times.",
         ],
       },
       {
         id: "changed",
         title: "What changed since you last looked",
         paragraphs: [
-          "Today compares your roster with what it last showed you and lists days that changed, such as “Changed since Mon: Sat now Night 7:00 pm”. Changes from Calendar, an import or a rotation edit all count. Dismissing the note accepts the roster as it is now.",
+          "Today compares your roster with what it last showed you and lists days that changed, such as “Changed since Mon: Sat 14 now Night 7:00 pm”. Changes from Calendar, an import or a rotation edit all count; restoring a backup doesn’t. Dismissing the note accepts the roster as it is now.",
         ],
       },
     ],
@@ -258,9 +313,9 @@ export const guides: Guide[] = [
         paragraphs: [
         ],
         steps: [
-          "On **Today**, tap **Not working today** on your shift card, or swipe the card left.",
+          "On **Today**, tap **Not working** on your shift card, or swipe the card left. You can also open the card’s **…** menu and choose **Not working today**.",
           "Choose an absence type, such as **Not working today** or **Sick day**.",
-          "Tap **Save**. Today marks the day as not working and offers **Undo**.",
+          "Tap **Save**. Today marks the day as not working and offers **Undo** for 30 seconds.",
         ],
         after: [
           "Not working today records an absence without health detail. Sick day is for when illness kept you from working. A shift that ended without a record asks you to record it as worked or not working.",
@@ -571,7 +626,7 @@ export const guides: Guide[] = [
         id: "widget",
         title: "Lock Screen widget",
         paragraphs: [
-          "Add the RosterEase widget to your Lock Screen for the next thing to do without a Live Activity. It shows what the time is for, such as Leave, Ends or Back Wed, then the time, then the shift and place.",
+          "Add the RosterEase widget to your Lock Screen for the next thing to do without a Live Activity. It shows what the time is for, such as Leave by, Finishes or Back Wed, then the time, then the shift and place.",
           "While a shift or route is under way, the widget fills in as it goes. After work it shows when you're back and how long you have to rest.",
         ],
       },
@@ -602,19 +657,19 @@ export const guides: Guide[] = [
         id: "free",
         title: "Free shortcuts",
         paragraphs: [
-          "Opening Today, Calendar and Import is free. Try “Open today in RosterEase”.",
+          "Siri opens RosterEase by name. In Shortcuts, the **Open RosterEase** action opens Today, Calendar or Import, and it’s free.",
         ],
       },
       {
         id: "answers",
         title: "Ask Siri about your roster",
         paragraphs: [
-          "From 1.2, one answer a day is free. The four guided questions in Try Siri don’t count towards it. With Shift Plus or Visits Plus, ask as often as you like. In 1.1.1, answers need Plus.",
-          "Ask about your next shift or visit, when you finish or the next seven days. In 1.2, you can also ask about hours and breaks.",
+          "One answer a day is free, and Settings shows how many you have left today. With Shift Plus or Visits Plus, ask as often as you like.",
+          "Ask about your next shift or visit, when you finish, the next seven days, or your hours and breaks.",
         ],
         steps: [
           "Open **Settings > Siri & Shortcuts** and turn on **Allow Siri roster answers**.",
-          "In 1.2, try “Ask RosterEase about my next shift” or “Ask RosterEase for my hours”.",
+          "Try “Ask RosterEase about my next shift” or “Ask RosterEase for my hours”.",
         ],
         after: [
           "Answers come from what is saved in RosterEase, not changes your employer hasn’t added to the app.",
@@ -624,8 +679,8 @@ export const guides: Guide[] = [
         id: "actions",
         title: "Recording with Siri",
         paragraphs: [
-          "With Plus, Siri can mark today’s shift worked or not working, check you in or out when Shift check-ins are on, and add a quick note. In 1.2, try “RosterEase, mark my week done”. In Visits, Siri can check you in to your next visit or mark the visit you’re at complete.",
-          "Siri says what it will save and waits for you to confirm. In 1.2, you can undo attendance changes in Siri or from Today. Undo doesn’t remove a note.",
+          "With Plus, Siri can mark today’s shift worked or not working, record a leave day (“RosterEase, I’m on leave”), mark your week done (“RosterEase, mark my week done”), check you in or out when Shift check-ins are on, and add a quick note. In Visits, Siri can check you in to your next visit or mark the visit you’re at complete.",
+          "Siri says what it will save and waits for you to confirm. To take back the last change, say “RosterEase, undo that” within 15 minutes, or use Undo on Today. Undo doesn’t remove a note.",
         ],
       },
       {
@@ -710,10 +765,10 @@ export const guides: Guide[] = [
         steps: [
           "On **Today**, tap the settings button, then **Data Management**.",
           "Tap **Save backup…**.",
-          "Choose where to save it in Files. RosterEase confirms with **Backup Saved**.",
+          "Choose where to save it in Files. RosterEase confirms with **Backup saved**.",
         ],
         after: [
-          "A backup holds your records, note history, photos, recordings and saved preferences, encrypted. Device-local choices such as the privacy lock and automatic backup folder aren’t included.",
+          "A backup holds your records, note history, photos, recordings and saved preferences, encrypted. Device-local choices such as the privacy lock, the automatic backup folder, your Today mood and your widget layout aren’t included.",
         ],
       },
       {
@@ -755,19 +810,19 @@ export const guides: Guide[] = [
         ],
         steps: [
           "In **Settings > Data Management**, tap **Restore backup** and choose the file.",
-          "RosterEase tries keys already saved in Keychain. If asked for a Backup key, enter the key used to save that file. For a backup exported from 1.0, enter its original passphrase here.",
-          "Review what the backup contains, then confirm.",
+          "RosterEase tries keys already saved in Keychain. If asked for a Backup key, enter the key used to save that file; lower case and spaces are fine. For a backup exported from 1.0, enter its original passphrase here.",
+          "Review what the backup contains. At **Replace current data?**, tap **Restore backup**.",
         ],
         after: [
-          "If a file is incomplete or damaged, RosterEase says so instead of asking for a Backup key. Choose another copy of the backup.",
+          "Restored days aren’t listed as roster changes on Today. If a file is incomplete or damaged, RosterEase says so instead of asking for a Backup key. Choose another copy of the backup.",
         ],
       },
       {
         id: "earlier-version",
         title: "Data from version 1.0",
         paragraphs: [
-          "Before updating from 1.0, export an encrypted backup and keep the passphrase you chose in that version. A 1.0 backup can still be restored in 1.1.",
-          "Version 1.1 uses a new data layout. When it recognises your 1.0 data, it shows Bring your data to this version. Save a copy keeps the old store files in Files; it is not the same as an exported backup.",
+          "Before updating from 1.0, export an encrypted backup and keep the passphrase you chose in that version. A 1.0 backup can still be restored in later versions.",
+          "Since 1.1, RosterEase uses a new data layout. When it recognises your 1.0 data, it shows Bring your data to this version. Save a copy keeps the old store files in Files; it is not the same as an exported backup.",
         ],
         steps: [
           "Tap **Continue** and confirm setting the old data aside on this device.",

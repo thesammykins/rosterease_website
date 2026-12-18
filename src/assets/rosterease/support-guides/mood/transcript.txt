@@ -1,0 +1,5 @@
+To choose a mood for your day, open Settings, then Appearance.
+
+Under Today Mood, pick one of ten moods. We'll choose Harbour. Each moment, from morning to time to leave, at work and done, has its own colour, and you can set your own.
+
+Today's header and the light behind it now follow your day. Reduce Motion keeps the light still. Your mood stays on this device and isn't part of a backup.

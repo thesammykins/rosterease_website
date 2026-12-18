@@ -1,7 +1,7 @@
-Restoring a backup replaces the records on this device. Save a backup of what you have now before you start.
+Restoring replaces the records on this device, so save a backup of what you have now first. Then open Settings, then Data Management.
 
-In Settings, open Data Management, then Restore Backup. Choose the backup file in Files. You'll need the key used to save it if this device doesn't already have that key.
+Tap Restore backup and choose the file. If you're asked for its backup key, you can type it in lower case or with spaces.
 
-Read the restore summary before confirming. Check that you've chosen the right file, because this isn't a way to merge two sets of records.
+Read what the backup contains before you confirm. Restoring replaces your data; it doesn't merge two sets of records.
 
-Confirm the restore when you're ready, then check Today and your saved records. Device-only settings, including the privacy lock, need checking separately afterwards.
+Then check Today and your records. Restored days aren't listed as roster changes. Device-only settings, like the privacy lock, stay as they were.
