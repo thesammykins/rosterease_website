@@ -40,9 +40,9 @@ Keep `public/sitemap.xml` in sync with public routes. Page links, canonical meta
 
 The tour and app page use the device layers in `src/assets/rosterease/screenshots/1.2/`. They show real app screens with fictional schedules in Apple’s device models. The Siri and checklist examples use the full captures behind the close-ups. `og-image.png` is a crop of `pack/header/frame-01.png`. The earlier design notes, social preview and capture manifests in this repo document previous releases.
 
-Astro generates responsive WebP previews. Select a task, swipe or use the arrow keys to change screens. Open an image for the full-size view. The photo, hours and checklist examples also offer the cream App Store close-ups.
+Astro generates responsive WebP previews. The tour moves to the next task every 5 seconds while it’s on screen. A pointer or keyboard focus inside it pauses the tour, and selecting anything stops it. Reduced motion keeps it still. Select a task, use the arrows under the phone, swipe on a touch screen or use the arrow keys to change screens. A mouse click on a phone always opens it. Open an image for the full-size view. The photo, hours and checklist examples also offer the cream App Store close-ups.
 
-The first Australian, UK or US region in the browser’s language preferences selects the wording and artwork. If there’s no match, the site uses Australian English. The tour’s region picker overrides that choice for the current tab via `sessionStorage`. If storage is blocked, the change lasts for the current page. No location service or cookie is involved.
+The device’s time zone selects the wording and artwork: Australian and New Zealand zones use Australian English, UK zones use British English and the Americas use US English. Other zones fall back to the first Australian, UK or US region in the browser’s language preferences, then Australian English. There is no region picker. No location service, storage or cookie is involved.
 
 `RegionalText.astro` marks the words that change in product copy and help. Keep app labels in `**bold**` in guides so they stay verbatim. Transcripts and legal pages stay as published. Apple chooses the storefront independently of the website setting.
 

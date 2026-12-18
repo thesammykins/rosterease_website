@@ -1,10 +1,11 @@
 // Keep vertical page scrolling and browser pinch zoom. A horizontal swipe
 // changes the example without also following the link under the finger.
+// A mouse uses the arrows instead, so a click always opens the screenshot.
 export function onSwipe(surface: HTMLElement, move: (direction: number) => void) {
   let start: PointerEvent | undefined;
   let swiped = false;
   surface.addEventListener("pointerdown", (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0 || event.pointerType === "mouse") return;
     start = event;
     swiped = false;
     surface.setPointerCapture(event.pointerId);

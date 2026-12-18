@@ -88,13 +88,6 @@ const modes = [
         <button id={id} aria-pressed={index === 0} aria-controls={`${id}-tasks`}>{title}</button>
       ))}
     </div>
-    <label class="re-region">
-      <select data-region aria-label="Region">
-        <option value="AU">Australia</option>
-        <option value="GB">UK</option>
-        <option value="US">US</option>
-      </select>
-    </label>
   </div>
   {modes.map(({ id, title, tasks }, index) => (
     <div id={`${id}-tasks`} data-gallery hidden={index !== 0}>
@@ -105,7 +98,7 @@ const modes = [
           </button>
         ))}
       </div>
-      <div class="re-tour-samples" aria-live="polite">
+      <div class="re-tour-samples">
         {tasks.map(({ src, alt, text, link, href, detail }, i) => (
           <div
             id={`${id}-${i}`}
@@ -126,6 +119,15 @@ const modes = [
           </div>
         ))}
       </div>
+      <div class="re-tour-nav">
+        <button data-tour-move="-1" aria-label="Previous screen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+        </button>
+        <span class="re-tour-dots" aria-hidden="true">{tasks.map((_, i) => <i data-on={i === 0 ? "" : undefined} />)}</span>
+        <button data-tour-move="1" aria-label="Next screen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+        </button>
+      </div>
     </div>
   ))}
   <noscript><a href="/app/">Explore Shifts and Visits</a></noscript>
@@ -137,7 +139,32 @@ const modes = [
   const tour = document.querySelector<HTMLElement>(".re-tour")!;
   const tabs = [...tour.querySelectorAll<HTMLButtonElement>(".re-modes button")];
   const galleries = [...tour.querySelectorAll<HTMLElement>("[data-gallery]")];
-  const region = tour.querySelector("select")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // The tour moves on by itself until the visitor takes over. Pointer or focus inside it pauses the timer,
+  // and any choice stops it for good. Screen readers hear changes only once the visitor is in control.
+  let visible = false;
+  let paused = false;
+  let stopped = false;
+  let timer = 0;
+  function takeOver() {
+    stopped = true;
+    clearInterval(timer);
+    for (const samples of tour.querySelectorAll(".re-tour-samples")) samples.setAttribute("aria-live", "polite");
+  }
+  function pause(value: boolean) {
+    if (value === paused) return;
+    paused = value;
+    schedule();
+  }
+  function schedule() {
+    clearInterval(timer);
+    if (stopped || paused || !visible || document.hidden || reduced.matches) return;
+    timer = window.setInterval(() => {
+      const m = galleries.findIndex((gallery) => !gallery.hidden);
+      modes[m](current[m] + 1);
+    }, 5000);
+  }
 
   // Hidden images stay unloaded until the first swipe. Prepare the small previews as the tour comes into view.
   new IntersectionObserver(([entry], observer) => {
@@ -145,34 +172,66 @@ const modes = [
     for (const image of tour.querySelectorAll("img")) image.loading = "eager";
     observer.disconnect();
   }, { threshold: 0.25 }).observe(tour);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }, { threshold: 0.6 }).observe(tour);
+  // A resting mouse is usually somewhere over this wide section, so only the content pauses it.
+  const content = ".re-tour-steps, .re-screenshot, .re-tour-copy, .re-tour-nav";
+  tour.addEventListener("pointerover", (event) => {
+    if (event.pointerType !== "mouse") return;
+    pause(!!(event.target as Element).closest(content) || tour.contains(document.activeElement));
+  });
+  tour.addEventListener("pointerleave", () => {
+    pause(tour.contains(document.activeElement));
+  });
+  tour.addEventListener("focusin", () => pause(true));
+  tour.addEventListener("focusout", (event) => {
+    pause(tour.contains(event.relatedTarget as Node) || !!tour.querySelector(`:is(${content}):hover`));
+  });
+  document.addEventListener("visibilitychange", schedule);
+  reduced.addEventListener("change", schedule);
 
+  const current = galleries.map(() => 0);
   const modes = galleries.map((gallery, m) => {
     const steps = [...gallery.querySelectorAll<HTMLButtonElement>("[data-chapter-step]")];
     const samples = gallery.querySelectorAll<HTMLElement>(".re-tour-sample");
-    let active = 0;
+    const dots = gallery.querySelectorAll<HTMLElement>(".re-tour-dots i");
     function show(index: number) {
-      active = (index + steps.length) % steps.length;
+      const active = current[m] = (index + steps.length) % steps.length;
       steps.forEach((button, i) => {
         button.setAttribute("aria-pressed", String(i === active));
         samples[i].hidden = i !== active;
+        dots[i].toggleAttribute("data-on", i === active);
       });
+    }
+    function choose(index: number) {
+      takeOver();
+      show(index);
     }
     steps.forEach((button, i) => {
       const image = samples[i].querySelector<HTMLAnchorElement>("[data-screenshot]")!;
-      button.addEventListener("click", () => show(i));
-      image.addEventListener("preview", () => show(i));
-      onSwipe(image, (direction) => show(i + direction));
+      button.addEventListener("click", () => choose(i));
+      image.addEventListener("click", takeOver);
+      image.addEventListener("preview", () => choose(i));
+      onSwipe(image, (direction) => choose(i + direction));
+    });
+    gallery.querySelectorAll<HTMLButtonElement>("[data-tour-move]").forEach((button) => {
+      button.addEventListener("click", () => choose(current[m] + Number(button.dataset.tourMove)));
     });
     gallery.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
-      show(active + (event.key === "ArrowLeft" ? -1 : 1));
+      choose(current[m] + (event.key === "ArrowLeft" ? -1 : 1));
+      if (event.target instanceof HTMLElement && event.target.dataset.tourMove) return;
+      const active = current[m];
       const target = event.target instanceof HTMLAnchorElement
         ? samples[active].querySelector<HTMLAnchorElement>("[data-screenshot]")!
         : steps[active];
       target.focus({ preventScroll: true });
     });
     tabs[m].addEventListener("click", () => {
+      takeOver();
       select(m);
       history.replaceState(history.state, "", `#${tabs[m].id}`);
     });
@@ -199,8 +258,4 @@ const modes = [
   }
   followLink();
   addEventListener("hashchange", followLink);
-  region.addEventListener("change", () => {
-    if (galleries[1].hidden) modes[0](0);
-    else modes[1](1);
-  });
 </script>

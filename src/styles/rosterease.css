@@ -459,7 +459,7 @@ nav a[aria-current] {
   --re-shell: 1040px;
   display: grid;
   grid-template-columns: 52% 44%;
-  grid-template-areas: "tabs image" "steps image" "words image";
+  grid-template-areas: "tabs image" "steps image" "words image" ". nav";
   gap: 24px 4%;
   align-items: center;
   padding-block: var(--re-section) 24px;
@@ -493,27 +493,36 @@ nav a[aria-current] {
   background: var(--re-surface);
   font-weight: 600;
 }
-.re-region {
-  position: relative;
-  color: var(--re-muted);
+.re-tour-nav {
+  grid-area: nav;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: -12px;
 }
-.re-region select {
-  appearance: none;
-  padding: 0 24px 0 4px;
-  text-align: end;
-  font-size: 16px;
+.re-tour-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-radius: 50%;
+  color: var(--re-text);
+  transition: scale 150ms ease-out;
 }
-.re-region::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  right: 6px;
-  top: calc(50% - 5px);
-  width: 7px;
-  height: 7px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
+.re-tour-dots {
+  display: flex;
+  gap: 6px;
+}
+.re-tour-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--re-soft);
+  opacity: .45;
+}
+.re-tour-dots i[data-on] {
+  background: var(--mode, var(--re-accent));
+  opacity: 1;
 }
 .re-tour-steps {
   grid-area: steps;
@@ -568,7 +577,7 @@ nav a[aria-current] {
 }
 @media (max-width: 620px) {
   .re-tour {
-    grid-template-areas: "tabs tabs" "steps image" "words words";
+    grid-template-areas: "tabs tabs" "steps image" "steps nav" "words words";
     grid-template-columns: 51% 46%;
     gap: 20px 3%;
     padding-block: 28px 8px;
@@ -1180,12 +1189,12 @@ dd {
   .re-button:hover {
     box-shadow: inset 0 0 0 1px currentColor;
   }
-  dialog button:hover, .re-theme-switch label:hover {
+  dialog button:hover, .re-tour-nav button:hover, .re-theme-switch label:hover {
     background: var(--re-bg-soft);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .re-button:active, dialog button:active {
+  .re-button:active, dialog button:active, .re-tour-nav button:active {
     scale: .97;
   }
 }

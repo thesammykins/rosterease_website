@@ -1,15 +1,14 @@
-const picker = document.querySelector<HTMLSelectElement>("select[data-region]");
 const variants = document.querySelectorAll<HTMLElement>("[data-au]");
 const regions = ["AU", "GB", "US"];
-const key = "rosterease-region";
+const britain = ["Europe/London", "Europe/Belfast", "Europe/Guernsey", "Europe/Isle_of_Man", "Europe/Jersey"];
 
-function preferredRegion() {
-  try {
-    const choice = sessionStorage.getItem(key);
-    if (choice && regions.includes(choice)) return choice;
-  } catch {
-    // Storage is optional. A blocked tab can still use the picker.
-  }
+// The time zone follows the device's location settings, which many people leave on US English.
+// New Zealand reads roster and Australian spelling. Elsewhere, fall back to the browser's languages.
+function detectRegion() {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+  if (zone.startsWith("Australia/") || zone === "Pacific/Auckland" || zone === "Pacific/Chatham") return "AU";
+  if (britain.includes(zone)) return "GB";
+  if (zone.startsWith("America/") || zone.startsWith("US/") || zone === "Pacific/Honolulu") return "US";
   for (const language of navigator.languages) {
     const country = new Intl.Locale(language).region;
     if (country && regions.includes(country)) return country;
@@ -17,9 +16,9 @@ function preferredRegion() {
   return "AU";
 }
 
-function applyRegion(region: string) {
+if (variants.length) {
+  const region = detectRegion();
   document.documentElement.lang = `en-${region}`;
-  if (picker) picker.value = region;
   const country = region.toLowerCase();
   for (const element of variants) {
     const value = element.dataset[country] ?? element.dataset.au!;
@@ -28,19 +27,4 @@ function applyRegion(region: string) {
   }
   const heading = document.querySelector("h1:has([data-au])");
   if (heading) document.title = `${heading.textContent} | RosterEase`;
-}
-
-if (variants.length) {
-  applyRegion(preferredRegion());
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted) applyRegion(preferredRegion());
-  });
-  picker?.addEventListener("change", () => {
-    applyRegion(picker.value);
-    try {
-      sessionStorage.setItem(key, picker.value);
-    } catch {
-      console.info("Region applies to this page only.");
-    }
-  });
 }
